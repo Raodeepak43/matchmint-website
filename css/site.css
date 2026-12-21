@@ -845,3 +845,31 @@ p, li, blockquote { text-wrap: pretty; }
   .bb-seal { right: 6%; }
 }
 .bb-hero h1 .line { padding-bottom: .1em; margin-bottom: -.1em; }
+
+/* Inner pages on the Bumble system */
+.page-hero { background: var(--bb-hero); padding: clamp(56px, 7vw, 104px) 0 clamp(48px, 6vw, 88px); border-bottom: var(--bb-line); }
+.page-hero h1 { font-size: clamp(52px, 7.4vw, 112px); font-weight: 700; letter-spacing: -.04em; line-height: .92; color: var(--ink); }
+.page-hero .lead { color: var(--ink); font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; }
+.page-hero .label { display: inline-block; padding: 6px 14px; border-radius: var(--rf); background: #fff; border: var(--bb-line); color: var(--ink); }
+.section { padding: clamp(72px, 9vw, 128px) 0; }
+.section-alt { background: var(--bb-cream); }
+.section-head h2, .split h3 { font-weight: 700; letter-spacing: -.03em; }
+.tile { background: var(--bb-cream); border: var(--bb-line); border-radius: 24px; box-shadow: none; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.section-alt .tile { background: #fff; }
+.tile:hover { transform: translate(-4px, -4px); box-shadow: var(--bb-shadow); }
+.tile::before { display: none; }
+.tile .ico { background: #fff; border: var(--bb-line); border-radius: 16px; }
+.split-media { border: var(--bb-line); border-radius: 4px; transform: rotate(-1.5deg); transition: transform .9s var(--ease); }
+.split.reverse .split-media { transform: rotate(1.5deg); }
+.split-media:hover { transform: rotate(0); }
+.float-chip { border: var(--bb-line); box-shadow: 4px 4px 0 var(--ink); }
+.dl-card, .install-steps li { border: var(--bb-line); box-shadow: var(--bb-shadow); }
+.band { background: var(--bb-hero); color: var(--ink); }
+.band h2 { color: var(--ink); text-transform: uppercase; font-weight: 800; letter-spacing: -.035em; }
+.band p { color: var(--ink); }
+.faq details { border-bottom: var(--bb-line); }
+.post .post-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: var(--bb-line); margin: 8px 0 32px; }
+.post .lead-p { font-size: 20px; line-height: 1.6; color: var(--ink); }
+.post .post-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: var(--bb-line); margin: 8px 0 32px; }
+.post .lead-p { font-size: 20px; line-height: 1.6; color: var(--ink); }
+.split-media { position: relative; }

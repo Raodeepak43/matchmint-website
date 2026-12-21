@@ -45,7 +45,6 @@ function header() {
         <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">Match<span>Mint</span></a>
         <ul class="nav-links">${links}</ul>
         <div class="nav-cta">
-          <a class="btn btn-ghost" href="download.html">Sign in</a>
           <a class="btn btn-primary" href="download.html">Download the app</a>
         </div>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -54,20 +53,20 @@ function header() {
 }
 
 const POSTS = [
-  { cat: "Dating", date: "Coming soon", title: "First-date ideas that aren't just coffee", excerpt: "Low-pressure plans that make it easy to talk, from street-food walks to bookshop dates.", img: "assets/photos/story-date.jpg" },
-  { cat: "Friendship", date: "Coming soon", title: "How to make friends in a new city", excerpt: "Moving somewhere new? A practical guide to finding your people, one plan at a time.", img: "assets/photos/story-bff.jpg" },
-  { cat: "Safety", date: "Coming soon", title: "Meeting someone from the app: a checklist", excerpt: "Verify, share your plans, meet in public. The simple habits that keep first meetings safe.", img: "assets/photos/story-friends.jpg" },
+  { cat: "Dating", date: "December 2026", href: "first-date-ideas.html", title: "First-date ideas that aren't just coffee", excerpt: "Low-pressure plans that make it easy to talk, from street-food walks to bookshop dates.", img: "assets/photos/story-date.jpg" },
+  { cat: "Friendship", date: "December 2026", href: "make-friends-new-city.html", title: "How to make friends in a new city", excerpt: "Moving somewhere new? A practical guide to finding your people, one plan at a time.", img: "assets/photos/story-bff.jpg" },
+  { cat: "Safety", date: "December 2026", href: "meeting-safely-checklist.html", title: "Meeting someone from the app: a checklist", excerpt: "Verify, share your plans, meet in public. The simple habits that keep first meetings safe.", img: "assets/photos/story-friends.jpg" },
 ];
 
 function blog() {
   const cards = POSTS.map(
     (p) => `
           <article class="bb-post">
-            <a href="blog.html" class="bb-post-media"><img src="${p.img}" alt="" loading="lazy"><span class="bb-post-cat">${p.cat}</span></a>
+            <a href="${p.href}" class="bb-post-media"><img src="${p.img}" alt="" loading="lazy"><span class="bb-post-cat">${p.cat}</span></a>
             <time>${p.date}</time>
-            <h3><a href="blog.html">${p.title}</a></h3>
+            <h3><a href="${p.href}">${p.title}</a></h3>
             <p>${p.excerpt}</p>
-            <a class="bb-link" href="blog.html">Read more</a>
+            <a class="bb-link" href="${p.href}">Read more</a>
           </article>`,
   ).join("");
   return `
@@ -108,7 +107,8 @@ function footer() {
             <ul>
               <li><a href="safety.html">Safety centre</a></li>
               <li><a href="index.html#faq">FAQ</a></li>
-              <li><a href="mailto:support@matchmint.app">Contact us</a></li>
+              <li><a href="safety.html#contact">Contact us</a></li>
+              <li><a href="blog.html">Blog</a></li>
               <li><a href="download.html">Download</a></li>
             </ul>
           </div>
