@@ -820,3 +820,28 @@ p, li, blockquote { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .bb-marquee-track, .bb-seal, .bb-seal image, .bb-wave, .bb-sticker, .footer-seal { animation: none; }
 }
+
+/* Hero v2: Bumble composition — photo bleeds off the right edge, wavy edge, tight vertical rhythm */
+.bb-hero { position: relative; }
+.bb-hero-grid { grid-template-columns: 1fr 1fr; gap: 0; padding: clamp(28px, 4vw, 48px) 0 clamp(40px, 5vw, 64px); min-height: min(640px, calc(100svh - 110px)); }
+.bb-hero h1 { font-size: clamp(68px, 10vw, 150px); line-height: .9; letter-spacing: -.04em; }
+.bb-hero-sub { margin: 22px 0 26px; }
+.bb-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.bb-pill { display: inline-flex; align-items: center; padding: 14px 34px; border-radius: var(--rf); background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; transition: transform .3s var(--ease), background .3s; }
+.bb-pill:hover { transform: translateY(-2px); background: var(--accent); }
+.bb-hero-cta .store { transform: scale(.86); transform-origin: left center; }
+.bb-hero-art { aspect-ratio: auto; height: 100%; min-height: 520px; margin-right: calc((100vw - min(var(--wrap), 100vw - 48px)) / -2 - 4vw); }
+.bb-wave, .bb-wave-line { position: absolute; inset: 0 0 0 4%; width: auto; height: auto; }
+.bb-wave { border: 0; border-radius: 0; clip-path: url(#wave); animation: none; }
+.bb-wave img { height: 100%; transform: scale(1.04); }
+.bb-wave-line { width: 96%; height: 100%; left: 4%; overflow: visible; pointer-events: none; }
+.bb-wave-line path { fill: none; stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.bb-sticker-tag { top: 4%; right: 22%; }
+.bb-sticker-card { left: -2%; top: 26%; }
+.bb-seal { right: 18%; bottom: 2%; }
+@media (max-width: 960px) {
+  .bb-hero-art { margin-right: -24px; min-height: 420px; }
+  .bb-sticker-tag { right: 8%; }
+  .bb-seal { right: 6%; }
+}
+.bb-hero h1 .line { padding-bottom: .1em; margin-bottom: -.1em; }
