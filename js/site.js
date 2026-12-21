@@ -1,6 +1,6 @@
 // Edit these when the real values exist. Trust items with `sample: true` show a "Sample" tag.
 const CONFIG = {
-  siteUrl: "https://matchmint-website.onrender.com",
+  siteUrl: "https://matchmint-website.vercel.app",
   apkUrl: "https://github.com/Raodeepak43/matchmint-website/releases/latest/download/MatchMint.apk",
   apkSize: "142 MB",
   playUrl: null,
@@ -92,6 +92,7 @@ function footer() {
               <li><a href="terms.html">Terms of service</a></li>
               <li><a href="privacy.html">Privacy policy</a></li>
               <li><a href="guidelines.html">Community guidelines</a></li>
+              <li><a href="disclaimer.html">Disclaimer</a></li>
             </ul>
           </div>
         </div>

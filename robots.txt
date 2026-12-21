@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://matchmint-website.onrender.com/sitemap.xml
+Sitemap: https://matchmint-website.vercel.app/sitemap.xml

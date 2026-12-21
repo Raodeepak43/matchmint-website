@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://matchmint-website.onrender.com/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://matchmint-website.onrender.com/features.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://matchmint-website.onrender.com/safety.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://matchmint-website.onrender.com/download.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://matchmint-website.onrender.com/privacy.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://matchmint-website.onrender.com/terms.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://matchmint-website.onrender.com/guidelines.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://matchmint-website.vercel.app/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://matchmint-website.vercel.app/features.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://matchmint-website.vercel.app/safety.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://matchmint-website.vercel.app/download.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://matchmint-website.vercel.app/privacy.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://matchmint-website.vercel.app/terms.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://matchmint-website.vercel.app/guidelines.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://matchmint-website.vercel.app/disclaimer.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
