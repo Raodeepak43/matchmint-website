@@ -1,4 +1,4 @@
-// Edit these when the real values exist. Trust items with `sample: true` show a "Sample" tag.
+// Fill `trust` only with real, verifiable figures; empty values hide their sections.
 const CONFIG = {
   siteUrl: "https://matchmint-website.vercel.app",
   apkUrl: "https://github.com/Raodeepak43/matchmint-website/releases/latest/download/MatchMint.apk",
@@ -6,14 +6,10 @@ const CONFIG = {
   playUrl: null,
   waitlistEndpoint: null,
   trust: {
-    sample: true,
-    rating: { value: "4.6", count: "1.2K" },
-    downloads: "10K+",
-    press: ["The Daily Brief", "Metro Weekly", "Startup Ledger", "Culture Desk", "The Swipe Report"],
-    awards: [
-      { title: "Best new social app", by: "Sample award · 2026" },
-      { title: "Editors' pick", by: "Sample listing · 2026" },
-    ],
+    rating: null,
+    downloads: null,
+    press: [],
+    awards: [],
   },
 };
 
@@ -57,6 +53,36 @@ function header() {
     </header>`;
 }
 
+const POSTS = [
+  { cat: "Dating", date: "Coming soon", title: "First-date ideas that aren't just coffee", excerpt: "Low-pressure plans that make it easy to talk, from street-food walks to bookshop dates.", img: "assets/photos/story-date.jpg" },
+  { cat: "Friendship", date: "Coming soon", title: "How to make friends in a new city", excerpt: "Moving somewhere new? A practical guide to finding your people, one plan at a time.", img: "assets/photos/story-bff.jpg" },
+  { cat: "Safety", date: "Coming soon", title: "Meeting someone from the app: a checklist", excerpt: "Verify, share your plans, meet in public. The simple habits that keep first meetings safe.", img: "assets/photos/story-friends.jpg" },
+];
+
+function blog() {
+  const cards = POSTS.map(
+    (p) => `
+          <article class="bb-post">
+            <a href="blog.html" class="bb-post-media"><img src="${p.img}" alt="" loading="lazy"><span class="bb-post-cat">${p.cat}</span></a>
+            <time>${p.date}</time>
+            <h3><a href="blog.html">${p.title}</a></h3>
+            <p>${p.excerpt}</p>
+            <a class="bb-link" href="blog.html">Read more</a>
+          </article>`,
+  ).join("");
+  return `
+    <section class="bb-blog" aria-labelledby="blog-h">
+      <div class="wrap">
+        <div class="bb-blog-head">
+          <h2 id="blog-h">From the blog</h2>
+          <a class="bb-link" href="blog.html">View all posts</a>
+        </div>
+        <div class="bb-posts">${cards}
+        </div>
+      </div>
+    </section>`;
+}
+
 function footer() {
   const year = new Date().getFullYear();
   return `
@@ -96,6 +122,7 @@ function footer() {
             </ul>
           </div>
         </div>
+        <svg class="footer-seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="fseal" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="3"/><text><textPath href="#fseal">make it mutual • make it mutual • make it mutual •</textPath></text><image href="assets/icon.png" x="64" y="64" width="72" height="72"/></svg>
         <div class="footer-bottom">
           <em>Make it mutual</em>
           <span>© ${year} MatchMint. For people 18 and over.</span>
@@ -105,7 +132,9 @@ function footer() {
 }
 
 document.querySelector("[data-header]")?.insertAdjacentHTML("afterbegin", header());
-document.querySelector("[data-footer]")?.insertAdjacentHTML("afterbegin", footer());
+const footerSlot = document.querySelector("[data-footer]");
+if (footerSlot && !document.body.classList.contains("no-blog")) footerSlot.insertAdjacentHTML("beforebegin", blog());
+footerSlot?.insertAdjacentHTML("afterbegin", footer());
 document.querySelectorAll("[data-store]").forEach((el) => {
   el.innerHTML = storeButton(el.dataset.store === "light");
 });
@@ -141,7 +170,8 @@ const progress = document.createElement("div");
 progress.className = "progress";
 document.body.prepend(progress);
 
-const parallax = document.querySelector(".hero-art .blob");
+const parallax = document.querySelector(".bb-wave img");
+const drift = [...document.querySelectorAll(".bb-photo")];
 parallax?.classList.add("parallax");
 
 let ticking = false;
@@ -152,6 +182,13 @@ function onScroll() {
   siteHeader?.classList.toggle("scrolled", y > 40);
   if (parallax && !reducedMotion && y < innerHeight) {
     parallax.style.transform = `translateY(${y * 0.08}px) scale(${1 + y * 0.0002})`;
+  }
+  if (!reducedMotion) {
+    for (const el of drift) {
+      const r = el.getBoundingClientRect();
+      const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      if (Math.abs(k) < 1.2) el.style.setProperty("--drift", `${k * -36}px`);
+    }
   }
   ticking = false;
 }
@@ -209,18 +246,17 @@ document.querySelectorAll("[data-count]").forEach((el) => counters.observe(el));
 
 function renderTrust() {
   const t = CONFIG.trust;
-  const tag = t.sample ? '<span class="sample-tag" title="Replace in js/site.js CONFIG.trust">Sample</span>' : "";
   document.querySelectorAll("[data-rating]").forEach((el) => {
     if (!t.rating) return el.remove();
-    el.innerHTML = `<span class="stars" aria-hidden="true">★★★★★</span><b>${t.rating.value}</b><span>from ${t.rating.count} ratings</span>${t.downloads ? `<span class="dot"></span><b>${t.downloads}</b><span>downloads</span>` : ""}${tag}`;
+    el.innerHTML = `<span class="stars" aria-hidden="true">★★★★★</span><b>${t.rating.value}</b><span>from ${t.rating.count} ratings</span>${t.downloads ? `<span class="dot"></span><b>${t.downloads}</b><span>downloads</span>` : ""}`;
   });
   document.querySelectorAll("[data-press]").forEach((el) => {
     if (!t.press.length) return el.closest("section")?.remove();
-    el.innerHTML = t.press.map((name, i) => `<li class="press-logo press-${i % 5}">${name}</li>`).join("") + (tag ? `<li class="press-tag">${tag}</li>` : "");
+    el.innerHTML = t.press.map((name, i) => `<li class="press-logo press-${i % 5}">${name}</li>`).join("");
   });
   document.querySelectorAll("[data-awards]").forEach((el) => {
     if (!t.awards.length) return el.remove();
-    el.innerHTML = t.awards.map((a) => `<div class="award"><span class="laurel" aria-hidden="true">❦</span><div><b>${a.title}</b><small>${a.by}</small></div><span class="laurel flip" aria-hidden="true">❦</span></div>`).join("") + tag;
+    el.innerHTML = t.awards.map((a) => `<div class="award"><span class="laurel" aria-hidden="true">❦</span><div><b>${a.title}</b><small>${a.by}</small></div><span class="laurel flip" aria-hidden="true">❦</span></div>`).join("");
   });
 }
 renderTrust();
