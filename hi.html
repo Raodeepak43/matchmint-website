@@ -6,15 +6,15 @@
   <title>MatchMint: कम स्वाइप, ज़्यादा चाय</title>
   <meta name="description" content="डेटिंग, पक्के दोस्त और वीकेंड के प्लान, एक ही ऐप में। पहला मैसेज लड़की करती है और सिर्फ़ वेरिफ़ाइड लोग देखना मुफ़्त है।">
   <link rel="canonical" href="https://matchmint-website.vercel.app/hi.html">
-  <meta name="theme-color" content="#e5173f">
+  <meta name="theme-color" content="#ff3355">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MatchMint">
   <meta property="og:title" content="MatchMint: कम स्वाइप, ज़्यादा चाय">
   <meta property="og:description" content="डेटिंग, पक्के दोस्त और वीकेंड के प्लान, एक ही ऐप में। पहला मैसेज लड़की करती है और सिर्फ़ वेरिफ़ाइड लोग देखना मुफ़्त है।">
   <meta property="og:url" content="https://matchmint-website.vercel.app/hi.html">
   <meta property="og:image" content="https://matchmint-website.vercel.app/assets/og.png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="500">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MatchMint: कम स्वाइप, ज़्यादा चाय">
   <meta name="twitter:description" content="डेटिंग, पक्के दोस्त और वीकेंड के प्लान, एक ही ऐप में। पहला मैसेज लड़की करती है और सिर्फ़ वेरिफ़ाइड लोग देखना मुफ़्त है।">
@@ -27,85 +27,107 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body class="hi no-blog">
   <div data-header></div>
 
   <main>
-    <section class="bb-hero">
-      <div class="wrap bb-hero-grid">
-        <div class="bb-hero-copy">
-          <h1><span class="line"><span>कम स्वाइप।</span></span><span class="line"><span>ज़्यादा</span></span><span class="line"><span>चाय।</span></span></h1>
-          <p class="bb-hero-sub">डेट, पक्के दोस्त और वीकेंड के प्लान। एक ही ऐप में।</p>
-          <div class="bb-hero-cta"><div data-store></div><a class="bb-link" href="#different">इसमें अलग क्या है</a></div>
+    <section class="hero2" data-hero>
+      <svg class="hero2-heart" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C20 66 6 50 6 32 6 18 16 9 28 9c9 0 17 5 22 14C55 14 63 9 72 9c12 0 22 9 22 23 0 18-14 34-44 56z"/></svg>
+      <div class="wrap hero2-grid">
+        <div class="hero2-copy">
+          <h1>ढूँढिए<br>अपना<br><span data-word>प्यार</span></h1>
+          <p>डेट, पक्के दोस्त और वीकेंड के प्लान, एक ही ऐप में। कार्ड को स्वाइप करके देखिए।</p>
+          <div class="seg" role="tablist" aria-label="आप किसलिए आए हैं?"><button type="button" role="tab" id="mode-date" data-mode="date" aria-selected="true">डेट</button><button type="button" role="tab" id="mode-bff" data-mode="bff" aria-selected="false">BFF</button><button type="button" role="tab" id="mode-friends" data-mode="friends" aria-selected="false">दोस्त</button></div>
+          <div class="hero2-cta"><div data-store></div><a class="bb-link" href="#different">इसमें अलग क्या है</a></div>
         </div>
-        <div class="bb-hero-art">
-          <svg width="0" height="0" aria-hidden="true" style="position:absolute"><clipPath id="wave" clipPathUnits="objectBoundingBox"><path d="M1.0000,0.5000 L1.0000,0.5086 L1.0000,0.5172 L1.0000,0.5260 L1.0000,0.5348 L1.0000,0.5437 L1.0000,0.5527 L1.0000,0.5616 L1.0000,0.5705 L1.0000,0.5794 L1.0000,0.5882 L1.0000,0.5969 L1.0000,0.6054 L1.0000,0.6138 L1.0000,0.6220 L1.0000,0.6300 L0.9997,0.6378 L0.9945,0.6454 L0.9888,0.6527 L0.9829,0.6599 L0.9767,0.6668 L0.9704,0.6736 L0.9640,0.6802 L0.9576,0.6867 L0.9512,0.6932 L0.9450,0.6995 L0.9389,0.7058 L0.9330,0.7121 L0.9273,0.7185 L0.9220,0.7249 L0.9168,0.7314 L0.9120,0.7380 L0.9074,0.7448 L0.9030,0.7516 L0.8988,0.7586 L0.8947,0.7658 L0.8908,0.7730 L0.8870,0.7804 L0.8831,0.7878 L0.8792,0.7953 L0.8752,0.8027 L0.8710,0.8101 L0.8667,0.8174 L0.8620,0.8246 L0.8571,0.8316 L0.8519,0.8383 L0.8463,0.8448 L0.8403,0.8509 L0.8339,0.8566 L0.8272,0.8619 L0.8201,0.8668 L0.8126,0.8712 L0.8049,0.8752 L0.7968,0.8787 L0.7885,0.8818 L0.7799,0.8844 L0.7712,0.8866 L0.7624,0.8885 L0.7535,0.8901 L0.7446,0.8914 L0.7356,0.8925 L0.7268,0.8934 L0.7180,0.8943 L0.7094,0.8952 L0.7009,0.8961 L0.6926,0.8972 L0.6845,0.8984 L0.6765,0.8998 L0.6687,0.9016 L0.6611,0.9036 L0.6537,0.9060 L0.6463,0.9087 L0.6391,0.9117 L0.6320,0.9151 L0.6249,0.9188 L0.6178,0.9228 L0.6107,0.9271 L0.6036,0.9315 L0.5964,0.9361 L0.5891,0.9407 L0.5817,0.9454 L0.5741,0.9499 L0.5664,0.9544 L0.5586,0.9586 L0.5506,0.9626 L0.5424,0.9662 L0.5341,0.9693 L0.5257,0.9721 L0.5172,0.9743 L0.5086,0.9760 L0.5000,0.9772 L0.4913,0.9778 L0.4826,0.9778 L0.4740,0.9773 L0.4654,0.9763 L0.4568,0.9748 L0.4483,0.9729 L0.4399,0.9706 L0.4316,0.9679 L0.4234,0.9650 L0.4153,0.9619 L0.4073,0.9587 L0.3993,0.9554 L0.3914,0.9521 L0.3836,0.9489 L0.3758,0.9458 L0.3679,0.9429 L0.3601,0.9401 L0.3521,0.9376 L0.3441,0.9354 L0.3360,0.9334 L0.3277,0.9316 L0.3193,0.9301 L0.3107,0.9288 L0.3020,0.9276 L0.2931,0.9266 L0.2841,0.9257 L0.2749,0.9248 L0.2656,0.9239 L0.2563,0.9228 L0.2468,0.9216 L0.2374,0.9202 L0.2281,0.9185 L0.2188,0.9164 L0.2096,0.9139 L0.2007,0.9110 L0.1920,0.9077 L0.1835,0.9038 L0.1754,0.8994 L0.1677,0.8945 L0.1604,0.8891 L0.1535,0.8832 L0.1471,0.8768 L0.1412,0.8700 L0.1357,0.8628 L0.1306,0.8552 L0.1260,0.8472 L0.1219,0.8391 L0.1180,0.8307 L0.1146,0.8222 L0.1114,0.8135 L0.1084,0.8049 L0.1057,0.7962 L0.1030,0.7876 L0.1004,0.7791 L0.0978,0.7708 L0.0952,0.7625 L0.0924,0.7545 L0.0895,0.7466 L0.0865,0.7389 L0.0832,0.7314 L0.0796,0.7240 L0.0759,0.7168 L0.0719,0.7097 L0.0677,0.7028 L0.0633,0.6958 L0.0587,0.6889 L0.0540,0.6820 L0.0492,0.6751 L0.0445,0.6681 L0.0398,0.6611 L0.0352,0.6539 L0.0308,0.6466 L0.0266,0.6392 L0.0228,0.6316 L0.0193,0.6238 L0.0163,0.6159 L0.0138,0.6079 L0.0119,0.5998 L0.0104,0.5915 L0.0096,0.5831 L0.0093,0.5747 L0.0096,0.5663 L0.0105,0.5578 L0.0119,0.5493 L0.0138,0.5409 L0.0162,0.5325 L0.0189,0.5242 L0.0219,0.5161 L0.0252,0.5080 L0.0287,0.5000 L0.0323,0.4921 L0.0358,0.4844 L0.0394,0.4768 L0.0428,0.4693 L0.0460,0.4618 L0.0489,0.4544 L0.0516,0.4471 L0.0539,0.4397 L0.0559,0.4324 L0.0575,0.4250 L0.0587,0.4175 L0.0596,0.4100 L0.0601,0.4024 L0.0603,0.3946 L0.0603,0.3867 L0.0600,0.3787 L0.0596,0.3705 L0.0591,0.3622 L0.0585,0.3538 L0.0580,0.3453 L0.0577,0.3367 L0.0575,0.3281 L0.0577,0.3195 L0.0581,0.3108 L0.0589,0.3022 L0.0602,0.2937 L0.0619,0.2854 L0.0642,0.2772 L0.0669,0.2692 L0.0702,0.2614 L0.0740,0.2539 L0.0783,0.2466 L0.0831,0.2397 L0.0883,0.2330 L0.0939,0.2266 L0.0999,0.2205 L0.1062,0.2147 L0.1127,0.2091 L0.1195,0.2037 L0.1263,0.1985 L0.1332,0.1934 L0.1402,0.1885 L0.1471,0.1835 L0.1539,0.1786 L0.1606,0.1736 L0.1672,0.1686 L0.1736,0.1634 L0.1798,0.1580 L0.1858,0.1525 L0.1917,0.1467 L0.1974,0.1407 L0.2030,0.1345 L0.2085,0.1280 L0.2138,0.1213 L0.2192,0.1144 L0.2246,0.1073 L0.2300,0.1002 L0.2354,0.0929 L0.2411,0.0856 L0.2468,0.0784 L0.2528,0.0713 L0.2591,0.0643 L0.2656,0.0576 L0.2724,0.0512 L0.2795,0.0452 L0.2868,0.0397 L0.2945,0.0346 L0.3025,0.0300 L0.3108,0.0260 L0.3193,0.0227 L0.3281,0.0199 L0.3370,0.0177 L0.3462,0.0162 L0.3554,0.0152 L0.3648,0.0148 L0.3742,0.0150 L0.3837,0.0156 L0.3931,0.0166 L0.4026,0.0180 L0.4119,0.0196 L0.4212,0.0215 L0.4304,0.0235 L0.4394,0.0256 L0.4484,0.0277 L0.4572,0.0297 L0.4659,0.0316 L0.4746,0.0334 L0.4831,0.0349 L0.4916,0.0362 L0.5000,0.0372 L0.5084,0.0379 L0.5168,0.0384 L0.5251,0.0386 L0.5336,0.0386 L0.5420,0.0384 L0.5505,0.0380 L0.5590,0.0376 L0.5677,0.0371 L0.5763,0.0366 L0.5850,0.0362 L0.5938,0.0360 L0.6026,0.0360 L0.6114,0.0362 L0.6201,0.0368 L0.6288,0.0378 L0.6374,0.0393 L0.6459,0.0412 L0.6542,0.0436 L0.6624,0.0466 L0.6703,0.0500 L0.6780,0.0540 L0.6855,0.0585 L0.6927,0.0635 L0.6996,0.0689 L0.7063,0.0747 L0.7126,0.0808 L0.7187,0.0873 L0.7246,0.0939 L0.7302,0.1007 L0.7356,0.1075 L0.7409,0.1144 L0.7461,0.1213 L0.7512,0.1280 L0.7563,0.1346 L0.7614,0.1410 L0.7666,0.1472 L0.7719,0.1531 L0.7773,0.1587 L0.7830,0.1640 L0.7888,0.1691 L0.7949,0.1738 L0.8013,0.1783 L0.8079,0.1825 L0.8148,0.1866 L0.8219,0.1905 L0.8293,0.1943 L0.8368,0.1980 L0.8445,0.2017 L0.8524,0.2055 L0.8603,0.2093 L0.8682,0.2133 L0.8760,0.2175 L0.8838,0.2219 L0.8913,0.2266 L0.8986,0.2316 L0.9057,0.2369 L0.9123,0.2425 L0.9186,0.2485 L0.9244,0.2548 L0.9298,0.2614 L0.9347,0.2683 L0.9391,0.2755 L0.9429,0.2830 L0.9463,0.2907 L0.9493,0.2986 L0.9518,0.3066 L0.9539,0.3147 L0.9557,0.3230 L0.9571,0.3313 L0.9584,0.3396 L0.9595,0.3479 L0.9605,0.3561 L0.9615,0.3643 L0.9625,0.3725 L0.9636,0.3805 L0.9649,0.3885 L0.9664,0.3965 L0.9681,0.4043 L0.9701,0.4121 L0.9723,0.4199 L0.9749,0.4277 L0.9777,0.4354 L0.9808,0.4432 L0.9842,0.4511 L0.9877,0.4590 L0.9914,0.4670 L0.9952,0.4750 L0.9989,0.4832 L1.0000,0.4916Z"/></clipPath></svg>
-          <div class="bb-wave"><img src="assets/photos/hero-friends.jpg" alt="पहाड़ी रास्ते पर हँसते हुए दोस्त" width="1600" height="1067" fetchpriority="high"></div>
-          <svg class="bb-wave-line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M1.0000,0.5000 L1.0000,0.5086 L1.0000,0.5172 L1.0000,0.5260 L1.0000,0.5348 L1.0000,0.5437 L1.0000,0.5527 L1.0000,0.5616 L1.0000,0.5705 L1.0000,0.5794 L1.0000,0.5882 L1.0000,0.5969 L1.0000,0.6054 L1.0000,0.6138 L1.0000,0.6220 L1.0000,0.6300 L0.9997,0.6378 L0.9945,0.6454 L0.9888,0.6527 L0.9829,0.6599 L0.9767,0.6668 L0.9704,0.6736 L0.9640,0.6802 L0.9576,0.6867 L0.9512,0.6932 L0.9450,0.6995 L0.9389,0.7058 L0.9330,0.7121 L0.9273,0.7185 L0.9220,0.7249 L0.9168,0.7314 L0.9120,0.7380 L0.9074,0.7448 L0.9030,0.7516 L0.8988,0.7586 L0.8947,0.7658 L0.8908,0.7730 L0.8870,0.7804 L0.8831,0.7878 L0.8792,0.7953 L0.8752,0.8027 L0.8710,0.8101 L0.8667,0.8174 L0.8620,0.8246 L0.8571,0.8316 L0.8519,0.8383 L0.8463,0.8448 L0.8403,0.8509 L0.8339,0.8566 L0.8272,0.8619 L0.8201,0.8668 L0.8126,0.8712 L0.8049,0.8752 L0.7968,0.8787 L0.7885,0.8818 L0.7799,0.8844 L0.7712,0.8866 L0.7624,0.8885 L0.7535,0.8901 L0.7446,0.8914 L0.7356,0.8925 L0.7268,0.8934 L0.7180,0.8943 L0.7094,0.8952 L0.7009,0.8961 L0.6926,0.8972 L0.6845,0.8984 L0.6765,0.8998 L0.6687,0.9016 L0.6611,0.9036 L0.6537,0.9060 L0.6463,0.9087 L0.6391,0.9117 L0.6320,0.9151 L0.6249,0.9188 L0.6178,0.9228 L0.6107,0.9271 L0.6036,0.9315 L0.5964,0.9361 L0.5891,0.9407 L0.5817,0.9454 L0.5741,0.9499 L0.5664,0.9544 L0.5586,0.9586 L0.5506,0.9626 L0.5424,0.9662 L0.5341,0.9693 L0.5257,0.9721 L0.5172,0.9743 L0.5086,0.9760 L0.5000,0.9772 L0.4913,0.9778 L0.4826,0.9778 L0.4740,0.9773 L0.4654,0.9763 L0.4568,0.9748 L0.4483,0.9729 L0.4399,0.9706 L0.4316,0.9679 L0.4234,0.9650 L0.4153,0.9619 L0.4073,0.9587 L0.3993,0.9554 L0.3914,0.9521 L0.3836,0.9489 L0.3758,0.9458 L0.3679,0.9429 L0.3601,0.9401 L0.3521,0.9376 L0.3441,0.9354 L0.3360,0.9334 L0.3277,0.9316 L0.3193,0.9301 L0.3107,0.9288 L0.3020,0.9276 L0.2931,0.9266 L0.2841,0.9257 L0.2749,0.9248 L0.2656,0.9239 L0.2563,0.9228 L0.2468,0.9216 L0.2374,0.9202 L0.2281,0.9185 L0.2188,0.9164 L0.2096,0.9139 L0.2007,0.9110 L0.1920,0.9077 L0.1835,0.9038 L0.1754,0.8994 L0.1677,0.8945 L0.1604,0.8891 L0.1535,0.8832 L0.1471,0.8768 L0.1412,0.8700 L0.1357,0.8628 L0.1306,0.8552 L0.1260,0.8472 L0.1219,0.8391 L0.1180,0.8307 L0.1146,0.8222 L0.1114,0.8135 L0.1084,0.8049 L0.1057,0.7962 L0.1030,0.7876 L0.1004,0.7791 L0.0978,0.7708 L0.0952,0.7625 L0.0924,0.7545 L0.0895,0.7466 L0.0865,0.7389 L0.0832,0.7314 L0.0796,0.7240 L0.0759,0.7168 L0.0719,0.7097 L0.0677,0.7028 L0.0633,0.6958 L0.0587,0.6889 L0.0540,0.6820 L0.0492,0.6751 L0.0445,0.6681 L0.0398,0.6611 L0.0352,0.6539 L0.0308,0.6466 L0.0266,0.6392 L0.0228,0.6316 L0.0193,0.6238 L0.0163,0.6159 L0.0138,0.6079 L0.0119,0.5998 L0.0104,0.5915 L0.0096,0.5831 L0.0093,0.5747 L0.0096,0.5663 L0.0105,0.5578 L0.0119,0.5493 L0.0138,0.5409 L0.0162,0.5325 L0.0189,0.5242 L0.0219,0.5161 L0.0252,0.5080 L0.0287,0.5000 L0.0323,0.4921 L0.0358,0.4844 L0.0394,0.4768 L0.0428,0.4693 L0.0460,0.4618 L0.0489,0.4544 L0.0516,0.4471 L0.0539,0.4397 L0.0559,0.4324 L0.0575,0.4250 L0.0587,0.4175 L0.0596,0.4100 L0.0601,0.4024 L0.0603,0.3946 L0.0603,0.3867 L0.0600,0.3787 L0.0596,0.3705 L0.0591,0.3622 L0.0585,0.3538 L0.0580,0.3453 L0.0577,0.3367 L0.0575,0.3281 L0.0577,0.3195 L0.0581,0.3108 L0.0589,0.3022 L0.0602,0.2937 L0.0619,0.2854 L0.0642,0.2772 L0.0669,0.2692 L0.0702,0.2614 L0.0740,0.2539 L0.0783,0.2466 L0.0831,0.2397 L0.0883,0.2330 L0.0939,0.2266 L0.0999,0.2205 L0.1062,0.2147 L0.1127,0.2091 L0.1195,0.2037 L0.1263,0.1985 L0.1332,0.1934 L0.1402,0.1885 L0.1471,0.1835 L0.1539,0.1786 L0.1606,0.1736 L0.1672,0.1686 L0.1736,0.1634 L0.1798,0.1580 L0.1858,0.1525 L0.1917,0.1467 L0.1974,0.1407 L0.2030,0.1345 L0.2085,0.1280 L0.2138,0.1213 L0.2192,0.1144 L0.2246,0.1073 L0.2300,0.1002 L0.2354,0.0929 L0.2411,0.0856 L0.2468,0.0784 L0.2528,0.0713 L0.2591,0.0643 L0.2656,0.0576 L0.2724,0.0512 L0.2795,0.0452 L0.2868,0.0397 L0.2945,0.0346 L0.3025,0.0300 L0.3108,0.0260 L0.3193,0.0227 L0.3281,0.0199 L0.3370,0.0177 L0.3462,0.0162 L0.3554,0.0152 L0.3648,0.0148 L0.3742,0.0150 L0.3837,0.0156 L0.3931,0.0166 L0.4026,0.0180 L0.4119,0.0196 L0.4212,0.0215 L0.4304,0.0235 L0.4394,0.0256 L0.4484,0.0277 L0.4572,0.0297 L0.4659,0.0316 L0.4746,0.0334 L0.4831,0.0349 L0.4916,0.0362 L0.5000,0.0372 L0.5084,0.0379 L0.5168,0.0384 L0.5251,0.0386 L0.5336,0.0386 L0.5420,0.0384 L0.5505,0.0380 L0.5590,0.0376 L0.5677,0.0371 L0.5763,0.0366 L0.5850,0.0362 L0.5938,0.0360 L0.6026,0.0360 L0.6114,0.0362 L0.6201,0.0368 L0.6288,0.0378 L0.6374,0.0393 L0.6459,0.0412 L0.6542,0.0436 L0.6624,0.0466 L0.6703,0.0500 L0.6780,0.0540 L0.6855,0.0585 L0.6927,0.0635 L0.6996,0.0689 L0.7063,0.0747 L0.7126,0.0808 L0.7187,0.0873 L0.7246,0.0939 L0.7302,0.1007 L0.7356,0.1075 L0.7409,0.1144 L0.7461,0.1213 L0.7512,0.1280 L0.7563,0.1346 L0.7614,0.1410 L0.7666,0.1472 L0.7719,0.1531 L0.7773,0.1587 L0.7830,0.1640 L0.7888,0.1691 L0.7949,0.1738 L0.8013,0.1783 L0.8079,0.1825 L0.8148,0.1866 L0.8219,0.1905 L0.8293,0.1943 L0.8368,0.1980 L0.8445,0.2017 L0.8524,0.2055 L0.8603,0.2093 L0.8682,0.2133 L0.8760,0.2175 L0.8838,0.2219 L0.8913,0.2266 L0.8986,0.2316 L0.9057,0.2369 L0.9123,0.2425 L0.9186,0.2485 L0.9244,0.2548 L0.9298,0.2614 L0.9347,0.2683 L0.9391,0.2755 L0.9429,0.2830 L0.9463,0.2907 L0.9493,0.2986 L0.9518,0.3066 L0.9539,0.3147 L0.9557,0.3230 L0.9571,0.3313 L0.9584,0.3396 L0.9595,0.3479 L0.9605,0.3561 L0.9615,0.3643 L0.9625,0.3725 L0.9636,0.3805 L0.9649,0.3885 L0.9664,0.3965 L0.9681,0.4043 L0.9701,0.4121 L0.9723,0.4199 L0.9749,0.4277 L0.9777,0.4354 L0.9808,0.4432 L0.9842,0.4511 L0.9877,0.4590 L0.9914,0.4670 L0.9952,0.4750 L0.9989,0.4832 L1.0000,0.4916Z"/></svg>
-          <span class="bb-sticker bb-sticker-tag"><i>☕</i>पहले चाय</span>
-          <span class="bb-sticker bb-sticker-card"><img src="assets/photos/avatar-1.jpg" alt=""><span>शनिवार, 11 बजे?<small>अनन्या · अभी</small></span></span>
-          <svg class="bb-seal" viewBox="0 0 200 200" aria-hidden="true">
-            <defs><path id="seal-path" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-            <circle cx="100" cy="100" r="97" fill="#fff6f8" stroke="#2b0d16" stroke-width="3"/>
-            <text><textPath href="#seal-path">matchmint • make it mutual • matchmint • make it mutual •</textPath></text>
-            <image href="assets/icon.png" x="64" y="64" width="72" height="72"/>
-          </svg>
+        <div class="deck-side">
+          <div class="deck" role="group" aria-label="आज़माइए: यह एक नकली कार्ड है जिसे आप स्वाइप कर सकते हैं" data-deck>
+            <article class="dcard"><img src="assets/cards/kai.jpg" alt="" width="780" height="1100" fetchpriority="high"></article>
+          </div>
+          <div class="deck-btns">
+            <button type="button" data-no aria-label="रहने दें"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <button type="button" data-yes aria-label="पसंद है"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C20 66 6 50 6 32 6 18 16 9 28 9c9 0 17 5 22 14C55 14 63 9 72 9c12 0 22 9 22 23 0 18-14 34-44 56z"/></svg></button>
+          </div>
+          <p class="deck-note">ये नमूने के कार्ड हैं। तस्वीरों में मॉडल हैं, सदस्य नहीं।</p>
         </div>
       </div>
     </section>
 
-    <section class="bb-band" id="different">
+    <section class="night">
+      <div class="wrap night-head reveal"><h2>कम स्वाइप। ज़्यादा चाय।</h2><p>ज़्यादातर ऐप चाहते हैं कि आप स्वाइप करते रहें। हम चाहते हैं कि आप मिलें।</p></div>
+      <ul class="phones">
+        <li><img src="assets/screens/discover.webp?v=2" alt="MatchMint ऐप की स्क्रीन: हर शाम सात नए लोग" width="780" height="1688" loading="lazy"><p>हर शाम सात नए लोग</p></li>
+        <li><img src="assets/screens/likes.webp?v=2" alt="MatchMint ऐप की स्क्रीन: देखिए किसने पसंद किया" width="780" height="1688" loading="lazy"><p>देखिए किसने पसंद किया</p></li>
+        <li><img src="assets/screens/match.webp?v=2" alt="MatchMint ऐप की स्क्रीन: मैच हो गया" width="780" height="1688" loading="lazy"><p>मैच हो गया</p></li>
+        <li><img src="assets/screens/group.webp?v=2" alt="MatchMint ऐप की स्क्रीन: पास के प्लान में शामिल हों" width="780" height="1688" loading="lazy"><p>पास के प्लान में शामिल हों</p></li>
+        <li><img src="assets/screens/chat.webp?v=2" alt="MatchMint ऐप की स्क्रीन: नंबर दिए बिना चैट" width="780" height="1688" loading="lazy"><p>नंबर दिए बिना चैट</p></li>
+      </ul>
+    </section>
+
+    <section class="diff" id="different">
       <div class="wrap">
-        <div class="bb-head reveal"><h2>इसमें अलग क्या है</h2><p>ज़्यादातर ऐप चाहते हैं कि आप स्वाइप करते रहें। हम चाहते हैं कि आप मिलें।</p></div>
-        <div class="bb-usp">
-          <article class="bb-usp-card u-date reveal"><h3>पहला मैसेज लड़की का</h3><p>डेट मोड में लड़का और लड़की मैच हों, तो बात लड़की शुरू करती है। अजीब मैसेज कम, अच्छी बातें ज़्यादा।</p></article>
-          <article class="bb-usp-card u-bff reveal"><h3>एक प्रोफ़ाइल, तीन काम</h3><p>डेट चाहिए, पक्का दोस्त या रविवार का प्लान? बस मोड बदलिए। दूसरा ऐप नहीं चाहिए।</p></article>
-          <article class="bb-usp-card u-friends reveal"><h3>24 घंटे, फिर मैच ख़त्म</h3><p>मैच जमा नहीं होते। एक दिन में हैलो बोलिए, प्लान बनाइए और मिलिए।</p></article>
-          <article class="bb-usp-card u-ink reveal"><h3>सिर्फ़ वेरिफ़ाइड लोग, मुफ़्त</h3><p>एक बटन दबाइए और सिर्फ़ वही लोग दिखेंगे जिन्होंने सेल्फ़ी जाँच पास की है। सुरक्षा के पैसे नहीं लगते।</p></article>
+        <h2 class="reveal">चार बातें जो हम अलग करते हैं</h2>
+        <div class="diff-grid">
+          <article class="d-pink reveal"><div><h3>पहला मैसेज लड़की का</h3><p>डेट मोड में लड़का और लड़की मैच हों, तो बात लड़की शुरू करती है। अजीब मैसेज कम, अच्छी बातें ज़्यादा।</p></div>
+            <div class="mini-chat" aria-hidden="true"><small>यह चैट सिर्फ़ वही शुरू कर सकती है</small><span>तो, चाय या कॉफ़ी?</span><span class="me">चाय। हमेशा चाय।</span></div></article>
+          <article class="d-black reveal"><div class="big-clock" data-clock aria-hidden="true">23:59:59</div><div><h3>24 घंटे, फिर मैच ख़त्म</h3><p>मैच जमा नहीं होते। एक दिन में हैलो बोलिए, प्लान बनाइए और मिलिए।</p></div></article>
+          <article class="d-red reveal"><div class="faces"><ul data-faces><li><img src="assets/cards/kai.jpg" alt="" width="780" height="1100" loading="lazy"><i></i></li><li><img src="assets/cards/ishita.jpg" alt="" width="780" height="1100" loading="lazy"><i></i></li><li class=off><img src="assets/cards/jules.jpg" alt="" width="780" height="1100" loading="lazy"></li><li><img src="assets/cards/rohan.jpg" alt="" width="780" height="1100" loading="lazy"><i></i></li><li class=off><img src="assets/cards/maya.jpg" alt="" width="780" height="1100" loading="lazy"></li></ul>
+              <label class="sw"><input type="checkbox" id="only-verified" data-verified><i></i>सिर्फ़ वेरिफ़ाइड लोग</label></div><div><h3>सिर्फ़ वेरिफ़ाइड लोग, मुफ़्त</h3><p>एक बटन दबाइए और सिर्फ़ वही लोग दिखेंगे जिन्होंने सेल्फ़ी जाँच पास की है। सुरक्षा के पैसे नहीं लगते।</p></div></article>
+          <article class="d-grey reveal"><div><h3>एक प्रोफ़ाइल, तीन काम</h3><p>डेट चाहिए, पक्का दोस्त या रविवार का प्लान? बस मोड बदलिए। दूसरा ऐप नहीं चाहिए।</p></div>
+            <div class="trio" aria-hidden="true"><span>डेट</span><span>BFF</span><span>दोस्त</span></div></article>
         </div>
       </div>
     </section>
 
-    <section class="bb-band bb-tight bb-film-band">
-      <div class="wrap bb-film reveal">
-        <div><h2>34 सेकंड में पूरी बात</h2><p>"बिज़ी यार" से असली चाय तक।</p></div>
-        <video controls playsinline preload="none" poster="assets/film/poster.jpg" width="1280" height="720" aria-label="MatchMint की फ़िल्म"><source src="assets/film/matchmint.mp4" type="video/mp4"></video>
+    <section class="modes" id="how">
+      <article class="on"><img src="assets/photos/mode-date.jpg" alt="बाहर साथ मुस्कुराता जोड़ा" loading="lazy" width="1600" height="1067"><div><b>डेट</b><h2>प्यार सबका अलग होता है।</h2><p>पहली कॉफ़ी से लेकर लंबे रिश्ते तक। हर प्रोफ़ाइल पर साफ़ लिखा होता है कि सामने वाला क्या चाहता है।</p></div></article>
+      <article class=""><img src="assets/photos/story-bff.jpg" alt="साथ दौड़ते दो दोस्त" loading="lazy" width="1600" height="1067"><div><b>BFF</b><h2>नए शहर में भी अपना कोई।</h2><p>शहर बदला? नया शौक़ लगा? पास के लोगों से दोस्ती कीजिए, एक-एक करके।</p></div></article>
+      <article class=""><img src="assets/photos/mode-friends.jpg" alt="टेबल पर बोर्ड गेम खेलते दोस्त" loading="lazy" width="1600" height="1067"><div><b>दोस्त</b><h2>लोग नहीं, प्लान चुनिए।</h2><p>बोर्ड गेम, सुबह की सैर, खाने की महफ़िल। शामिल होते ही सीधे ग्रुप चैट में।</p></div></article>
+    </section>
+
+    <section class="india">
+      <div class="wrap india-grid">
+        <div class="india-copy">
+          <h2>आपका शहर इसमें है?</h2>
+          <p>हर बिंदु एक जगह है जो आप MatchMint में चुन सकते हैं: सभी 36 राज्यों और केंद्र शासित प्रदेशों के 1,994 शहर और क़स्बे। कहीं जा रहे हैं? पहुँचने से पहले ही वह शहर चुन लीजिए।</p>
+          <div class="finder" data-finder>
+            <label for="town">अपने शहर का नाम लिखिए</label>
+            <input id="town" type="text" autocomplete="off" spellcheck="false" placeholder="गया, कोच्चि, शिलांग…" aria-describedby="town-say">
+            <div class="finder-list" data-list></div>
+            <p id="town-say" role="status" data-say></p>
+          </div>
+        </div>
+        <div class="india-map" data-map>
+          <img src="assets/india.svg" alt="1,994 बिंदुओं से बना भारत का नक़्शा, ऐप की हर जगह के लिए एक बिंदु" width="980" height="1010" loading="lazy">
+          <div class="pin" data-pin hidden><i></i><b></b></div>
+        </div>
       </div>
     </section>
 
-    <section class="bb-band bb-cream">
+    <section class="film">
       <div class="wrap">
-        <div class="bb-feature reveal">
-          <div class="bb-feature-copy"><span class="bb-kicker" style="--m: var(--date)">Date</span><h2>प्यार सबका अलग होता है। अपना ढूँढिए।</h2><p>पहली कॉफ़ी से लेकर लंबे रिश्ते तक। हर प्रोफ़ाइल पर साफ़ लिखा होता है कि सामने वाला क्या चाहता है।</p></div>
-          <div class="bb-collage"><figure class="bb-photo bb-tilt-r"><img src="assets/photos/mode-date.jpg" alt="बाहर साथ मुस्कुराता जोड़ा" loading="lazy"></figure><ul class="bb-options"><li class="on">लंबा रिश्ता</li><li>एक अच्छी पहली डेट</li><li>अभी सोच रहे हैं</li></ul></div>
-        </div>
-        <div class="bb-feature bb-flip reveal">
-          <div class="bb-feature-copy"><span class="bb-kicker" style="--m: var(--bff)">BFF</span><h2>नए शहर में भी अपना कोई।</h2><p>नौकरी के लिए शहर बदला? नया शौक़ लगा? BFF में पास के लोगों से दोस्ती कीजिए, एक-एक करके।</p></div>
-          <div class="bb-collage"><figure class="bb-photo bb-tilt-l"><img src="assets/photos/mode-bff.jpg" alt="साथ दौड़ते दो दोस्त" loading="lazy"></figure><ul class="bb-options"><li class="on">साथ दौड़ने वाला</li><li>दिल की बात सुनने वाला</li><li>हर वक़्त मैसेज करने वाला</li></ul></div>
-        </div>
-        <div class="bb-feature reveal">
-          <div class="bb-feature-copy"><span class="bb-kicker" style="--m: var(--friends)">Friends</span><h2>लोग नहीं, प्लान चुनिए।</h2><p>बोर्ड गेम, सुबह की सैर, खाने की महफ़िल। पास के ग्रुप पर स्वाइप कीजिए और सीधे ग्रुप चैट में पहुँचिए।</p></div>
-          <div class="bb-collage"><figure class="bb-photo bb-tilt-r"><img src="assets/photos/mode-friends.jpg" alt="टेबल पर बोर्ड गेम खेलते दोस्त" loading="lazy"></figure><ul class="bb-options"><li class="on">बोर्ड गेम की रात</li><li>रविवार की सैर</li><li>साथ खाना</li></ul></div>
-        </div>
+        <div class="film-head reveal"><h2>34 सेकंड में पूरी बात</h2><p>"बिज़ी यार" से असली चाय तक।</p></div>
+        <video controls playsinline preload="none" poster="assets/film/poster.jpg" width="1280" height="720" aria-label="MatchMint की फ़िल्म"><source src="assets/film/matchmint.mp4?v=2" type="video/mp4"></video>
       </div>
     </section>
 
-    <section class="bb-band">
-      <div class="wrap">
-        <div class="bb-head reveal"><h2>आपकी सुरक्षा पहले</h2></div>
-        <div class="bb-cards">
-          <div class="bb-card reveal"><span class="bb-card-ico">✅</span><h3>सेल्फ़ी जाँच</h3><p>सेल्फ़ी को एक इंसान जाँचता है, तभी वेरिफ़ाइड का निशान मिलता है।</p></div>
-          <div class="bb-card reveal"><span class="bb-card-ico">🫥</span><h3>धुंधली तस्वीरें</h3><p>चैट में आई तस्वीर तब तक धुंधली रहती है जब तक आप उसे न खोलें।</p></div>
-          <div class="bb-card reveal"><span class="bb-card-ico">🙈</span><h3>जान-पहचान से छिपिए</h3><p>आपकी फ़ोनबुक के लोग आपको नहीं देखेंगे।</p></div>
-          <div class="bb-card reveal"><span class="bb-card-ico">📤</span><h3>प्लान शेयर कीजिए</h3><p>किससे, कब और कहाँ मिल रहे हैं, एक टैप में दोस्त को भेजिए।</p></div>
-          <div class="bb-card reveal"><span class="bb-card-ico">📍</span><h3>सही जगह कभी नहीं</h3><p>लोगों को सिर्फ़ मोटा-मोटा इलाक़ा दिखता है, आपका पता नहीं।</p></div>
-          <div class="bb-card reveal"><span class="bb-card-ico">🆘</span><h3>मदद का बटन</h3><p>हर चैट में, एक टैप दूर।</p></div>
-        </div>
+    <section class="safe">
+      <div class="wrap safe-grid">
+        <div class="safe-copy reveal"><h2>आपकी सुरक्षा पहले</h2><p>हर शिकायत एक इंसान पढ़ता है, और बाक़ी काम ऐप चुपचाप करता रहता है।</p><a class="btn btn-dark btn-lg" href="safety.html">सुरक्षा के बारे में पढ़िए</a></div>
+        <ul class="safe-list">
+          <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.300-7 10-4-1.700-7-5.400-7-10V6z"/><path d="m9 11.800 2.200 2.200L15.300 10"/></svg><div><h3>सेल्फ़ी जाँच</h3><p>सेल्फ़ी को एक इंसान जाँचता है, तभी वेरिफ़ाइड का निशान मिलता है।</p></div></li>
+          <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 5"/><path d="m4 4 16 16"/></svg><div><h3>धुंधली तस्वीरें</h3><p>चैट में आई तस्वीर तब तक धुंधली रहती है जब तक आप उसे न खोलें।</p></div></li>
+          <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-3.500 2.700-6 6-6 1 0 2 .2 2.800.6M15 15l5 5M20 15l-5 5"/></svg><div><h3>जान-पहचान से छिपिए</h3><p>आपकी फ़ोनबुक के लोग आपको नहीं देखेंगे।</p></div></li>
+          <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v8h14v-8"/></svg><div><h3>प्लान शेयर कीजिए</h3><p>किससे, कब और कहाँ मिल रहे हैं, एक टैप में दोस्त को भेजिए।</p></div></li>
+          <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><h3>सही जगह कभी नहीं</h3><p>लोगों को सिर्फ़ मोटा-मोटा इलाक़ा दिखता है, आपका पता नहीं।</p></div></li>
+          <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.800 20h18.400z"/><path d="M12 10v4.500M12 17v.1"/></svg><div><h3>मदद का बटन</h3><p>हर चैट में, एक टैप दूर।</p></div></li>
+        </ul>
       </div>
     </section>
 
-    <section class="bb-band bb-cream">
+    <section class="ask" id="faq">
       <div class="wrap bb-faq">
         <h2>आम सवाल</h2>
         <div class="faq">
@@ -117,12 +139,17 @@
       </div>
     </section>
 
-    <section class="bb-download">
-      <div class="wrap"><h2>चलिए, मिलते हैं</h2><p>MatchMint सिर्फ़ 18 साल से बड़े लोगों के लिए है।</p><div class="bb-center"><div data-store></div></div></div>
+    <section class="last">
+      <svg class="hero2-heart" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C20 66 6 50 6 32 6 18 16 9 28 9c9 0 17 5 22 14C55 14 63 9 72 9c12 0 22 9 22 23 0 18-14 34-44 56z"/></svg>
+      <div class="wrap last-grid">
+        <div><h2>चलिए, मिलते हैं</h2><p>जुड़ना मुफ़्त है। सिर्फ़ 18 साल से बड़े लोगों के लिए।</p><div data-store></div></div>
+        <figure class="qr"><img src="assets/qr-apk.svg" alt="QR" width="200" height="200" loading="lazy"><figcaption>फ़ोन का कैमरा यहाँ दिखाइए</figcaption></figure>
+      </div>
     </section>
   </main>
 
   <div data-footer></div>
   <script src="js/site.js" defer></script>
+  <script src="js/home.js" defer></script>
 </body>
 </html>

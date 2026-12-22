@@ -48,7 +48,6 @@ function header() {
       `<li><a href="${href}"${href === here ? ' aria-current="page"' : ""}>${label}</a></li>`,
   ).join("");
   return `
-    <div class="announce">${HINDI ? "सिर्फ़ वेरिफ़ाइड लोग देखना अब सबके लिए मुफ़्त है।" : 'New: verified people only is now free for everyone. <a href="index.html#different">See what else is different →</a>'}</div>
     <header class="site-header">
       <nav class="nav wrap" aria-label="Main">
         <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36"><b>Match<span>Mint</span></b></a>
@@ -131,10 +130,9 @@ function footer() {
             </ul>
           </div>
         </div>
-        <svg class="footer-seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="fseal" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="3"/><text><textPath href="#fseal">make it mutual • make it mutual • make it mutual •</textPath></text><image href="assets/icon.png" x="64" y="64" width="72" height="72"/></svg>
         <div class="footer-bottom">
           <em>Make it mutual</em>
-          <span>© ${year} MatchMint. For people 18 and over.</span>
+          <span>© ${year} MatchMint. For people 18 and over. Photos show models, not members.</span>
         </div>
       </div>
     </footer>`;
@@ -142,7 +140,8 @@ function footer() {
 
 document.querySelector("[data-header]")?.insertAdjacentHTML("afterbegin", header());
 const footerSlot = document.querySelector("[data-footer]");
-if (footerSlot && !document.body.classList.contains("no-blog")) footerSlot.insertAdjacentHTML("beforebegin", blog());
+const blogSlot = document.querySelector("[data-blog]") || footerSlot;
+if (blogSlot && !document.body.classList.contains("no-blog")) blogSlot.insertAdjacentHTML("beforebegin", blog());
 footerSlot?.insertAdjacentHTML("afterbegin", footer());
 document.querySelectorAll("[data-store]").forEach((el) => {
   el.innerHTML = storeButton(el.dataset.store === "light");
