@@ -4,7 +4,9 @@ const CONFIG = {
   apkUrl: "https://github.com/Raodeepak43/matchmint-website/releases/latest/download/MatchMint.apk",
   apkSize: "142 MB",
   playUrl: null,
-  waitlistEndpoint: null,
+  // vercel.json passes /api/site/* on to the MatchMint server.
+  waitlistEndpoint: "/api/site/waitlist",
+  contactEndpoint: "/api/site/contact",
   trust: {
     rating: null,
     downloads: null,
@@ -15,11 +17,14 @@ const CONFIG = {
 
 const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"/><path fill="#ffce00" d="m17 8.4-3.6 3.6L17 15.6l4.1-2.3c1.2-.7 1.2-2 0-2.6L17 8.4Z"/><path fill="#ff3a44" d="M13.4 12 3.6 22.2c.4.2.9.2 1.4-.1L17 15.6 13.4 12Z"/><path fill="#00f076" d="M5 1.9c-.5-.3-1-.3-1.4-.1L13.4 12 17 8.4 5 1.9Z"/></svg>`;
 
+const HINDI = document.documentElement.lang === "hi";
+
 const NAV = [
   ["index.html", "Home"],
   ["features.html", "Features"],
   ["safety.html", "Safety"],
   ["download.html", "Download"],
+  ["hi.html", "हिन्दी"],
 ];
 
 const ANDROID_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="#3ddc84"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>`;
@@ -29,7 +34,11 @@ function storeButton(light = false) {
   if (CONFIG.playUrl) {
     return `<a class="${cls}" href="${CONFIG.playUrl}" target="_blank" rel="noopener">${PLAY_ICON}<span><small>GET IT ON</small><b>Google Play</b></span></a>`;
   }
-  return `<a class="${cls}" href="${CONFIG.apkUrl}" download>${ANDROID_ICON}<span><small>DOWNLOAD FOR ANDROID</small><b>Get the APK</b></span></a>`;
+  // An APK is no use on an iPhone, so offer the waitlist there.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    return `<a class="${cls}" href="download.html#waitlist"><span><small>${HINDI ? "iPhone है?" : "ON IPHONE?"}</small><b>${HINDI ? "ईमेल छोड़ दें" : "Join the waitlist"}</b></span></a>`;
+  }
+  return `<a class="${cls}" href="${CONFIG.apkUrl}" download>${ANDROID_ICON}<span><small>${HINDI ? "Android के लिए" : "DOWNLOAD FOR ANDROID"}</small><b>${HINDI ? "ऐप डाउनलोड करें" : "Get the APK"}</b></span></a>`;
 }
 
 function header() {
@@ -39,13 +48,13 @@ function header() {
       `<li><a href="${href}"${href === here ? ' aria-current="page"' : ""}>${label}</a></li>`,
   ).join("");
   return `
-    <div class="announce">New: Crossed Paths shows who you walked past today. <a href="features.html#crossed-paths">See how it works →</a></div>
+    <div class="announce">${HINDI ? "सिर्फ़ वेरिफ़ाइड लोग देखना अब सबके लिए मुफ़्त है।" : 'New: verified people only is now free for everyone. <a href="index.html#different">See what else is different →</a>'}</div>
     <header class="site-header">
       <nav class="nav wrap" aria-label="Main">
-        <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">Match<span>Mint</span></a>
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36"><b>Match<span>Mint</span></b></a>
         <ul class="nav-links">${links}</ul>
         <div class="nav-cta">
-          <a class="btn btn-primary" href="download.html">Download the app</a>
+          <a class="btn btn-primary" href="download.html">${HINDI ? "ऐप डाउनलोड करें" : "Download the app"}</a>
         </div>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </nav>
@@ -89,8 +98,8 @@ function footer() {
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">Match<span>Mint</span></a>
-            <p class="footer-tag">One app for dating, best friends and meetups. Real people, verified profiles.</p>
+            <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36"><b>Match<span>Mint</span></b></a>
+            <p class="footer-tag">One app for dating, best friends and meetups. Kam swipe, zyada chai.</p>
             ${storeButton(true)}
           </div>
           <div>
@@ -155,7 +164,7 @@ const io = new IntersectionObserver(
       }
     }
   },
-  { threshold: 0.12 },
+  { rootMargin: "0px 0px 12% 0px" },
 );
 document.querySelectorAll(".reveal").forEach((el) => {
   const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
@@ -261,26 +270,14 @@ function renderTrust() {
 }
 renderTrust();
 
-function cookieBanner() {
-  const KEY = "mm-consent";
-  if (localStorage.getItem(KEY)) return;
-  const bar = document.createElement("div");
-  bar.className = "cookie";
-  bar.setAttribute("role", "dialog");
-  bar.setAttribute("aria-label", "Cookie preferences");
-  bar.innerHTML = `<p>We use essential storage to remember your choices. With your OK we'd also measure visits to improve the site. <a href="privacy.html">Privacy policy</a></p>
-    <div><button class="btn btn-ghost" data-c="essential">Essential only</button><button class="btn btn-primary" data-c="all">Accept all</button></div>`;
-  document.body.append(bar);
-  requestAnimationFrame(() => bar.classList.add("show"));
-  bar.addEventListener("click", (e) => {
-    const choice = e.target.closest("button")?.dataset.c;
-    if (!choice) return;
-    localStorage.setItem(KEY, JSON.stringify({ choice, at: new Date().toISOString() }));
-    bar.classList.remove("show");
-    setTimeout(() => bar.remove(), 400);
+async function send(url, body) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
   });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "");
 }
-cookieBanner();
 
 document.querySelectorAll("form[data-waitlist]").forEach((form) => {
   const input = form.querySelector("input[type=email]");
@@ -300,23 +297,45 @@ document.querySelectorAll("form[data-waitlist]").forEach((form) => {
     form.classList.add("loading");
     msg.textContent = "";
     try {
-      if (CONFIG.waitlistEndpoint) {
-        const res = await fetch(CONFIG.waitlistEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ email, source: location.pathname }),
-        });
-        if (!res.ok) throw new Error(String(res.status));
-      } else {
-        const list = JSON.parse(localStorage.getItem("mm-waitlist") || "[]");
-        localStorage.setItem("mm-waitlist", JSON.stringify([...new Set([...list, email])]));
-      }
+      await send(CONFIG.waitlistEndpoint, { email, about: "website" });
       form.classList.add("done");
-      msg.textContent = "You're on the list. We'll email you when the iPhone app and new cities launch.";
+      msg.textContent = "You're on the list. We'll write when MatchMint reaches iPhone or your city.";
     } catch {
       msg.textContent = "Something went wrong. Please try again in a moment.";
     } finally {
       form.classList.remove("loading");
     }
+  });
+});
+
+document.querySelectorAll("form[data-contact]").forEach((form) => {
+  const msg = form.querySelector(".form-msg");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())
+      ? [form.email, "Enter a valid email so we can reply."]
+      : data.message.trim().length < 10
+        ? [form.message, "Tell us a little more, at least a sentence."]
+        : null;
+    form.classList.toggle("invalid", !!bad);
+    if (bad) {
+      msg.textContent = bad[1];
+      bad[0].focus();
+      return;
+    }
+    const button = form.querySelector("button");
+    button.disabled = true;
+    msg.textContent = "Sending…";
+    try {
+      await send(CONFIG.contactEndpoint, data);
+      form.classList.add("done");
+      form.reset();
+      msg.textContent = "Sent. A person will read it and reply by email.";
+    } catch (err) {
+      form.classList.add("invalid");
+      msg.textContent = err.message || "It didn't send. Please try again, or use Help & support in the app.";
+    }
+    button.disabled = false;
   });
 });

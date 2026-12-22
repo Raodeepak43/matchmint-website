@@ -620,19 +620,6 @@ p, li, blockquote { text-wrap: pretty; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Cookie banner */
-.cookie {
-  position: fixed; left: 50%; bottom: 20px; z-index: 90; width: min(100% - 32px, 760px);
-  display: flex; align-items: center; gap: 20px; padding: 18px 20px 18px 24px; border-radius: 24px;
-  background: rgba(43,13,22,.96); color: #fff; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5);
-  transform: translate(-50%, 140%); transition: transform .5s var(--ease);
-}
-.cookie.show { transform: translate(-50%, 0); }
-.cookie p { font-size: 14px; color: rgba(255,255,255,.82); }
-.cookie a { color: var(--p2); }
-.cookie div { display: flex; gap: 8px; flex: none; }
-.cookie .btn { padding: 11px 18px; font-size: 14px; }
-.cookie .btn-ghost { color: #fff; border-color: rgba(255,255,255,.4); }
-@media (max-width: 640px) { .cookie { flex-direction: column; align-items: stretch; } .cookie div { justify-content: stretch; } .cookie .btn { flex: 1; justify-content: center; } }
 
 /* 404 */
 .notfound { min-height: 70vh; display: grid; place-items: center; text-align: center; background: radial-gradient(600px 300px at 50% 30%, var(--p2), transparent 70%), var(--surface); padding: 80px 0; }
@@ -873,3 +860,60 @@ p, li, blockquote { text-wrap: pretty; }
 .post .post-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: var(--bb-line); margin: 8px 0 32px; }
 .post .lead-p { font-size: 20px; line-height: 1.6; color: var(--ink); }
 .split-media { position: relative; }
+
+/* What makes it different */
+.brand b { font-weight: inherit; }
+.bb-usp { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+.bb-usp-card { grid-column: span 5; padding: clamp(26px, 3.4vw, 44px); border: var(--bb-line); border-radius: 28px; color: var(--ink); }
+.bb-usp-card:nth-child(2), .bb-usp-card:nth-child(3) { grid-column: span 7; }
+.bb-usp-card h3 { font-size: clamp(28px, 3.2vw, 44px); font-weight: 800; line-height: 1.02; }
+.bb-usp-card p { margin-top: 14px; max-width: 40ch; font-size: 18px; line-height: 1.5; }
+.u-date { background: var(--date); color: #fff; }
+.u-bff { background: var(--bb-hero); }
+.u-friends { background: #ffd9c7; }
+.u-ink { background: var(--ink); color: #fff; }
+
+/* Launch film */
+.bb-film-band { background: var(--bb-hero); }
+.bb-film { display: grid; grid-template-columns: .6fr 1.4fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+.bb-film h2 { font-size: clamp(32px, 3.8vw, 52px); font-weight: 800; }
+.bb-film p { margin-top: 14px; font-size: 18px; }
+.bb-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); border: var(--bb-line); border-radius: 22px; }
+
+/* New in the app */
+.bb-new { margin: 0; border-top: var(--bb-line); }
+.bb-new div { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8px 40px; padding: 24px 0; border-bottom: var(--bb-line); }
+.bb-new dt { font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.bb-new dd { margin: 0; max-width: 56ch; font-size: 18px; line-height: 1.5; color: var(--ink2); }
+
+/* Contact form */
+.contact-form { max-width: 620px; display: grid; gap: 18px; }
+.contact-form label { display: block; margin-bottom: 6px; font-weight: 700; }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: 14px 16px; font: inherit; color: var(--ink); background: #fff; border: var(--bb-line); border-radius: 16px; }
+.contact-form textarea { resize: vertical; }
+.contact-form :is(input, select, textarea):focus-visible { outline: 3px solid var(--bff); outline-offset: 2px; }
+.contact-form .btn { justify-self: start; }
+.hp { position: absolute !important; left: -9999px; }
+
+@media (max-width: 860px) {
+  .bb-usp-card, .bb-usp-card:nth-child(n) { grid-column: 1 / -1; }
+  .bb-film, .bb-new div { grid-template-columns: 1fr; }
+}
+/* Phone hero: words first, then the photo at full width */
+@media (max-width: 720px) {
+  .bb-hero-grid { grid-template-columns: 1fr; gap: 28px; padding-bottom: 0; }
+  .bb-hero h1 { font-size: clamp(64px, 21vw, 104px); }
+  .bb-hero-sub { margin: 16px 0 20px; font-size: 20px; line-height: 1.3; }
+  .bb-hero-cta .store { transform: none; }
+  .bb-hero-art { max-width: none; min-height: 0; height: 330px; margin: 0 -20px 0 0; }
+  .bb-wave, .bb-wave-line { left: 0; width: 100%; }
+  .bb-sticker-tag { top: auto; bottom: 28px; right: 28px; font-size: 14px; }
+  .bb-sticker-card { left: 0; top: 18px; }
+  .bb-seal { display: none; }
+}
+
+/* Hindi page: Figtree has no Devanagari, and the vowel signs need more line height */
+.hi main { --font: "Baloo 2", "Figtree", system-ui, sans-serif; font-family: var(--font); }
+.hi main :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.12; }
+.hi .bb-hero h1 { font-size: clamp(60px, 8.4vw, 124px); line-height: 1.05; letter-spacing: 0; }
+.hi .bb-hero h1 .line { padding: .12em 0 .16em; margin: -.12em 0 -.16em; }
