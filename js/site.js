@@ -126,6 +126,7 @@ function footer() {
               <li><a href="terms.html">Terms of service</a></li>
               <li><a href="privacy.html">Privacy policy</a></li>
               <li><a href="guidelines.html">Community guidelines</a></li>
+              <li><a href="child-safety.html">Child safety</a></li>
               <li><a href="disclaimer.html">Disclaimer</a></li>
             </ul>
           </div>
