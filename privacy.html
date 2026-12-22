@@ -67,7 +67,8 @@
       <h2 id="collect">What we collect</h2>
       <ul>
         <li><b>Account:</b> your phone number or email, and a password if you sign up with email. Sign-in runs on Google Firebase Authentication; one-time SMS codes are sent and checked by our SMS provider, and we don't store the code.</li>
-        <li><b>Profile:</b> name, birthday, gender, pronouns, orientation, who you want to see, photos, prompts, interests, voice and video intros, and anything else you add.</li>
+        <li><b>Profile:</b> name, birthday, gender, pronouns, orientation, who you want to see, photos, prompts, interests, voice and video intros, and anything else you add, such as religion or politics if you choose to share them.</li>
+        <li><b>Friend's Take (optional):</b> if you ask a friend to write about you, we keep the first name and words they send. They show on your profile only if you approve them, and you can remove them any time.</li>
         <li><b>Location:</b> your approximate location (rounded to about 100 m) while the app is open, to show distance and people you crossed paths with. Others see only a distance, or roughly where you crossed paths (to about 150 m), never your exact spot. You can turn location off in Settings.</li>
         <li><b>Activity:</b> likes, passes, matches, unmatches, group and meetup memberships, so the app can work and avoid showing you the same people again.</li>
         <li><b>Messages and media</b> you send in chats and groups, including voice notes, photos and GIFs.</li>
@@ -75,6 +76,8 @@
         <li><b>Contacts (optional):</b> only if you use "Hide my contacts". We keep a one-way scrambled fingerprint of each phone number, never names, and use it only to hide you from those people.</li>
         <li><b>Safety:</b> reports, blocks, a verification selfie if you choose to get verified, and date ratings you send to our safety team.</li>
         <li><b>Device:</b> a push notification token, the device name for "Signed-in devices", and basic logs to keep the service working.</li>
+        <li><b>Crash reports:</b> if the app crashes, we get the error, your phone model and your account ID, so we can fix it.</li>
+        <li><b>Purchases:</b> if you buy MatchMint+, we keep what you bought and when. Google Play handles the payment and we never see your card.</li>
       </ul>
 
       <h2 id="matching">How matching works</h2>
@@ -94,7 +97,7 @@
 
       <h2 id="processors">Third-party services</h2>
       <ul>
-        <li><b>Google Firebase</b>: sign-in, phone verification and push notifications (via Firebase Cloud Messaging and the Expo push service).</li>
+        <li><b>Google Firebase</b>: sign-in, phone verification and push notifications (via Firebase Cloud Messaging and the Expo push service), and crash reports (Crashlytics).</li>
         <li><b>Twilio or MSG91</b>: sending and checking one-time SMS codes. They receive your phone number.</li>
         <li><b>Resend</b>: account emails such as password resets. They receive your email address.</li>
         <li><b>Google Cloud</b>: automatic photo safety checks (Cloud Vision) and encrypted off-site backups (Cloud Storage).</li>
@@ -106,7 +109,7 @@
       <p>These providers process data on our behalf and may store it outside your country.</p>
 
       <h2 id="sensitive">Sensitive information</h2>
-      <p>Your gender, sexual orientation and dating preferences are part of how the app works. You choose what to show on your profile. We never share this outside the app.</p>
+      <p>Your gender, sexual orientation, dating preferences, and religion or politics if you add them, are part of how the app works. You choose what to show on your profile. We never share this outside the app.</p>
 
       <h2 id="security">Security</h2>
       <p>Data travels over encrypted connections, passwords are stored hashed, and sessions expire after 180 days. No system is perfectly secure, so tell us right away if you think your account has been accessed by someone else.</p>
@@ -122,7 +125,7 @@
       </ul>
 
       <h2 id="delete">Deleting your account</h2>
-      <p>Open MatchMint, go to <b>Profile → Settings</b>, tap <b>Delete account</b> and confirm. Your profile, photos, voice and video intros, likes, matches, messages, location history and contact fingerprints are deleted. This can't be undone. Backups are erased within 30 days. If you can't open the app, write to us through the <a href="safety.html#contact">contact form</a> with the phone number or email on your account.</p>
+      <p>Open MatchMint, go to <b>Profile → Settings</b>, tap <b>Delete account</b> and confirm. Your profile, photos, voice and video intros, likes, matches, messages, location history and contact fingerprints are deleted. This can't be undone. Backups are erased within 30 days. If you can't open the app, write to us through the <a href="safety.html#contact">contact form</a> with the phone number or email on your account. See <a href="delete-account.html">how to delete your account</a>.</p>
 
       <h2 id="website">This website</h2>
       <p>This website sets no cookies and does not track visits. If you join the waitlist, we keep your email on our server and use it only to tell you when MatchMint reaches iPhone or your city. If you use the contact form, we keep your email and message so we can reply. Ask us through the same form and we will delete either. Fonts load from Google, and download links go to GitHub, which handles the file.</p>
