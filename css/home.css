@@ -155,6 +155,17 @@
 .fresh-grid .f-ideas { background: var(--field); }
 .f-ideas ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .f-ideas li { padding: 13px 20px; border-radius: 22px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.fresh-grid .f-games { background: #4a1f86; color: #fff; }
+.f-round { display: grid; gap: 10px; max-width: 440px; }
+.f-round b { margin-bottom: 6px; font-size: clamp(26px, 3vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+.f-round span { padding: 15px 20px; border: 2px solid transparent; border-radius: 20px; background: var(--ink); font-size: 18px; font-weight: 600; }
+.f-round .on { border-color: #fff; }
+.f-round i { font-size: 20px; font-style: normal; font-weight: 800; }
+.fresh-grid .f-games p { color: #fff; }
+.fresh-grid .f-meme { grid-column: span 5; }
+.f-memecard { display: grid; justify-items: center; align-content: space-between; gap: 14px; width: min(100%, 290px); min-height: 270px; padding: 24px 20px; border-radius: 28px; background: linear-gradient(#1d8a5b, #0e3126); color: #fff; text-align: center; }
+.f-memecard b { font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.f-memecard span { font-size: 84px; line-height: 1.1; }
 .fresh-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; margin: 56px 0 0; }
 .fresh-list dt { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
 .fresh-list dd { margin: 8px 0 0; font-size: 17px; line-height: 1.5; }
@@ -221,7 +232,7 @@
 
 @media (max-width: 960px) {
   .fresh-head { grid-template-columns: 1fr; }
-  .fresh-grid article, .fresh-grid .f-moments, .fresh-grid .f-badge { grid-column: 1 / -1; grid-row: auto; }
+  .fresh-grid article, .fresh-grid .f-moments, .fresh-grid .f-badge, .fresh-grid .f-meme { grid-column: 1 / -1; grid-row: auto; }
   .fresh-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero2-grid, .night-head, .india-grid, .film-head, .safe-grid { grid-template-columns: minmax(0, 1fr); }
   .hero2-grid { min-height: 0; gap: 30px; padding: 20px 0 32px; }

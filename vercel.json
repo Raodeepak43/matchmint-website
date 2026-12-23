@@ -23,6 +23,10 @@
     {
       "source": "/child-safety",
       "destination": "/child-safety.html"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/assets/favicon.png"
     }
   ],
   "headers": [
