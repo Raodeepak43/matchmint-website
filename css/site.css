@@ -831,3 +831,20 @@ p, li, blockquote { text-wrap: pretty; }
 .dl-note p { margin: 0; color: #fff; }
 .dl-note a { display: inline-block; margin-top: 10px; color: #ff9fb6; font-weight: 700; }
 .dl-note button { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 26px; cursor: pointer; }
+
+/* Chat levels, and the full feature list */
+.levels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.levels li { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 26px 10px 22px; border-radius: 24px; background: #16131a; color: #fff; text-align: center; }
+.levels li:last-child { background: #f3d9a4; color: #16131a; }
+.levels i { font-style: normal; font-size: 40px; line-height: 1.2; }
+.levels b { font-size: 17px; line-height: 1.25; }
+.levels span { font-size: 15px; opacity: .8; }
+.levels li:last-child span { opacity: 1; }
+.allf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 56px; }
+.allf h3 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 16px; }
+.allf ul { list-style: none; margin: 0; padding: 0; }
+.allf li { padding: 13px 0; border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.45; }
+.fresh-more { margin: 52px 0 0; }
+.fresh .levels { margin-top: 56px; }
+@media (max-width: 1000px) { .levels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .levels li:last-child { grid-column: 1 / -1; } .allf { grid-template-columns: 1fr; gap: 40px; } }
