@@ -1,6 +1,6 @@
 // Fill `trust` only with real, verifiable figures; empty values hide their sections.
 const CONFIG = {
-  siteUrl: "https://matchmint-website.vercel.app",
+  siteUrl: "https://mintmatch.in",
   apkUrl: "https://github.com/Raodeepak43/matchmint-website/releases/latest/download/MatchMint.apk",
   apkSize: "142 MB",
   playUrl: null,
