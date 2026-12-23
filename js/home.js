@@ -248,3 +248,37 @@
     { rootMargin: "400px" },
   ).observe(map);
 }
+
+// The film plays by itself, without sound, while it is on the screen. One tap brings the sound.
+document.querySelectorAll("[data-film]").forEach((box) => {
+  const v = box.querySelector("video");
+  const b = box.querySelector(".film-sound");
+  const show = () => {
+    b.innerHTML = `${v.muted ? "🔇" : "🔊"} <span>${v.muted ? b.dataset.on : b.dataset.off}</span>`;
+  };
+  // Phones that do not allow it (battery saver) keep the picture and get the normal player.
+  const play = () => v.play().catch(() => (v.controls = true));
+  b.addEventListener("click", () => {
+    v.muted = !v.muted;
+    if (!v.muted) v.currentTime = 0;
+    show();
+    play();
+  });
+  let byHand = false;
+  v.addEventListener("click", () => {
+    byHand = !v.paused;
+    if (v.paused) play();
+    else v.pause();
+  });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.controls = true;
+    return;
+  }
+  new IntersectionObserver(
+    ([e]) => {
+      if (e.isIntersecting && !byHand) play();
+      else if (!e.isIntersecting) v.pause();
+    },
+    { threshold: 0.35 },
+  ).observe(v);
+});

@@ -149,6 +149,66 @@ document.querySelectorAll("[data-store]").forEach((el) => {
   el.innerHTML = storeButton(el.dataset.store === "light");
 });
 
+// Instagram, Facebook and WhatsApp open links in their own small browser, and that one blocks app downloads.
+// There the button opens this page in Chrome; everywhere else a note says what happens next.
+{
+  const ua = navigator.userAgent;
+  const android = /Android/i.test(ua);
+  const inside = /Instagram|FBAN|FBAV|FB_IAB|Line\/|Snapchat|Twitter|LinkedInApp|; wv\)/i.test(ua);
+  const say = HINDI
+    ? {
+        chrome: "Chrome में खोला जा रहा है। वहाँ फिर से डाउनलोड दबाएँ।",
+        go: "डाउनलोड शुरू हो गया (142 MB)। पूरा होने पर ऊपर की नोटिफ़िकेशन से फ़ाइल खोलें और Install दबाएँ। अगर फ़ोन पूछे, तो इस ब्राउज़र को ऐप इंस्टॉल करने की इजाज़त दें।",
+        desk: "यह फ़ाइल Android फ़ोन के लिए है। फ़ोन के कैमरे से QR कोड स्कैन करें।",
+        again: "शुरू नहीं हुआ? यहाँ दबाएँ",
+      }
+    : {
+        chrome: "Opening Chrome. Tap download again there.",
+        go: "Download started (142 MB). When it is done, open the file from your notifications and tap Install. If your phone asks, allow this browser to install apps.",
+        desk: "This file is for Android phones. Scan the QR code with your phone camera.",
+        again: "Nothing happened? Tap here",
+      };
+  const note = (text, link) => {
+    document.querySelector(".dl-note")?.remove();
+    const n = document.createElement("div");
+    n.className = "dl-note";
+    n.setAttribute("role", "status");
+    const p = document.createElement("p");
+    p.textContent = text;
+    n.append(p);
+    if (link) {
+      const a = document.createElement("a");
+      a.href = link;
+      a.textContent = say.again;
+      n.append(a);
+    }
+    const x = document.createElement("button");
+    x.type = "button";
+    x.setAttribute("aria-label", HINDI ? "बंद करें" : "Close");
+    x.textContent = "×";
+    x.onclick = () => n.remove();
+    n.append(x);
+    document.body.append(n);
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.(`a[href="${CONFIG.apkUrl}"]`);
+    if (!a || a.closest(".dl-note")) return;
+    if (android && inside) {
+      e.preventDefault();
+      note(say.chrome);
+      location.href = `intent://${location.host}/download.html#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(CONFIG.apkUrl)};end`;
+    } else if (android) note(say.go, CONFIG.apkUrl);
+    else {
+      // On a computer the file is of no use: show the code to scan.
+      e.preventDefault();
+      note(say.desk);
+      const qr = document.querySelector(".qr");
+      if (qr) qr.scrollIntoView({ behavior: "smooth", block: "center" });
+      else location.href = "download.html";
+    }
+  });
+}
+
 const siteHeader = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
 toggle?.addEventListener("click", () => {

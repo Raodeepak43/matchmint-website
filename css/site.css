@@ -826,3 +826,8 @@ p, li, blockquote { text-wrap: pretty; }
 .post .next { margin-top: 56px; padding-top: 28px; border-top: 1px solid #ddd5d8; }
 @media (max-width: 640px) { .post .toc ul { columns: 1; } .post table:has(th:nth-child(3)) { min-width: 520px; } }
 .post .post-hero { height: auto; }
+
+.dl-note { position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px; max-width: 520px; margin: 0 auto; padding: 18px 52px 18px 20px; border-radius: 22px; background: #16131a; color: #fff; box-shadow: 0 14px 44px rgba(0, 0, 0, .35); font-size: 16px; line-height: 1.5; }
+.dl-note p { margin: 0; color: #fff; }
+.dl-note a { display: inline-block; margin-top: 10px; color: #ff9fb6; font-weight: 700; }
+.dl-note button { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 26px; cursor: pointer; }

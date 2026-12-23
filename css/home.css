@@ -216,6 +216,11 @@
 .film { padding: clamp(72px, 9vw, 128px) 0; background: #ffd3dc; }
 .film-head { display: grid; grid-template-columns: 1.3fr .7fr; gap: 20px 48px; align-items: end; margin-bottom: 40px; }
 .film-head p { font-size: 19px; }
+.film-box { position: relative; }
+.film-box video { cursor: pointer; }
+.film-sound { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(12, 11, 13, .78); color: #fff; font: 700 16px/1 inherit; font-family: inherit; cursor: pointer; }
+.film-sound:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 640px) { .film-sound { left: 12px; bottom: 12px; } }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 32px; background: var(--ink); }
 
 /* Safety */
