@@ -166,6 +166,26 @@
 .f-memecard { display: grid; justify-items: center; align-content: space-between; gap: 14px; width: min(100%, 290px); min-height: 270px; padding: 24px 20px; border-radius: 28px; background: linear-gradient(#1d8a5b, #0e3126); color: #fff; text-align: center; }
 .f-memecard b { font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
 .f-memecard span { font-size: 84px; line-height: 1.1; }
+.fresh-grid .f-streak { background: var(--ink); color: #fff; }
+.f-streak h3 + p { color: #cfc9cd; }
+.f-flame { max-width: 440px; }
+.f-flame b { display: block; font-size: clamp(64px, 8vw, 116px); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.f-flame span { font-size: 20px; font-weight: 700; }
+.f-flame i { display: block; height: 12px; margin: 26px 0 12px; border-radius: 6px; background: #38333b; }
+.f-flame u { display: block; width: 58%; height: 100%; border-radius: 6px; background: #ff3355; }
+.f-flame p { display: flex; justify-content: space-between; font-size: 18px; }
+.f-flame em { font-style: normal; }
+.fresh-grid .f-com { grid-column: span 5; background: #cdebdc; }
+.f-com ul { display: grid; justify-items: start; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.f-com li { padding: 14px 22px; border-radius: 22px; background: var(--ink); color: #fff; font-size: 19px; font-weight: 700; }
+.fresh-grid .f-free { grid-column: span 5; }
+.f-status { padding: 20px 24px; border-radius: 22px; background: #ffd3dc; }
+.f-status b { display: block; font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; letter-spacing: -.03em; }
+.f-status span { font-size: 17px; font-weight: 600; }
+.fresh-grid .f-kundli { background: #ffe0a3; }
+.f-points { display: flex; align-items: baseline; gap: 14px; }
+.f-points b { font-size: clamp(90px, 11vw, 160px); font-weight: 800; letter-spacing: -.06em; line-height: .9; }
+.f-points span { font-size: 26px; font-weight: 700; }
 .fresh-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; margin: 56px 0 0; }
 .fresh-list dt { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
 .fresh-list dd { margin: 8px 0 0; font-size: 17px; line-height: 1.5; }
@@ -232,7 +252,7 @@
 
 @media (max-width: 960px) {
   .fresh-head { grid-template-columns: 1fr; }
-  .fresh-grid article, .fresh-grid .f-moments, .fresh-grid .f-badge, .fresh-grid .f-meme { grid-column: 1 / -1; grid-row: auto; }
+  .fresh-grid article, .fresh-grid .f-moments, .fresh-grid .f-badge, .fresh-grid .f-meme, .fresh-grid .f-com, .fresh-grid .f-free { grid-column: 1 / -1; grid-row: auto; }
   .fresh-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero2-grid, .night-head, .india-grid, .film-head, .safe-grid { grid-template-columns: minmax(0, 1fr); }
   .hero2-grid { min-height: 0; gap: 30px; padding: 20px 0 32px; }
