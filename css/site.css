@@ -785,3 +785,44 @@ p, li, blockquote { text-wrap: pretty; }
 .device { padding: 0; border: 7px solid #2b282e; border-radius: 40px; background: #1b191d; overflow: hidden; }
 .device img { width: 100%; height: auto; border-radius: 0; }
 .float-chip { border: 0; box-shadow: 0 16px 28px -14px rgba(12, 11, 13, .45); }
+
+/* Blog posts */
+.post { max-width: 780px; }
+.post h2 { font-size: clamp(27px, 3.4vw, 36px); line-height: 1.12; font-weight: 800; }
+.post h3 { margin: 30px 0 10px; font-size: 21px; font-weight: 800; letter-spacing: -.015em; }
+.post ol { padding-left: 26px; }
+.post li + li { margin-top: 8px; }
+.post ul + p, .post ol + p, .post table + p, .post .table + p { margin-top: 18px; }
+.post .crumbs { margin-bottom: 10px; font-size: 15px; color: var(--muted); }
+.post .toc { margin: 28px 0; padding: 22px 26px; border-radius: 24px; background: #f7f3f4; }
+.post .toc b { display: block; margin-bottom: 8px; }
+.post .toc ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; }
+.post .toc li { margin: 0 0 8px; font-size: 16px; line-height: 1.4; break-inside: avoid; }
+.post figure { margin: 28px 0; }
+.post figure img { width: 100%; height: auto; border-radius: 28px; display: block; }
+.post figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.post .table { margin: 22px 0; overflow-x: auto; }
+.post table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.post th, .post td { padding: 13px 14px 13px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #ddd5d8; }
+.post th { font-weight: 800; color: var(--ink); }
+.post td { color: var(--ink2); }
+.post .note { font-size: 15px; color: var(--muted); }
+.post .faq { margin-top: 8px; }
+.tool { margin: 22px 0; padding: clamp(20px, 3vw, 30px); border-radius: 28px; background: var(--ink); color: #fff; }
+.tool label { display: block; margin-bottom: 8px; font-weight: 700; }
+.tool textarea { width: 100%; padding: 14px 16px; border: 0; border-radius: 16px; background: #29262c; color: #fff; font: inherit; font-size: 17px; resize: vertical; }
+.tool textarea::placeholder { color: #a9a4a8; }
+.tool-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool textarea + .tool-row { margin-top: 12px; }
+.tool button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #29262c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.tool button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.tool .go { flex: 1; background: #fff; color: var(--ink); }
+.tool .go.alt { background: #d11f43; color: #fff; }
+.tool :is(button, textarea):focus-visible { outline: 3px solid #ff7d92; outline-offset: 2px; }
+.post .tool .tool-out { margin: 20px 0; min-height: 62px; color: #fff; font-size: 24px; font-weight: 700; line-height: 1.3; }
+.post .tool div.tool-out { margin: 16px 0 0; font-size: 17px; font-weight: 500; line-height: 1.5; }
+.post .tool-out b { font-size: 20px; }
+.post .tool-out p { margin: 8px 0 0; color: #fff; }
+.post .next { margin-top: 56px; padding-top: 28px; border-top: 1px solid #ddd5d8; }
+@media (max-width: 640px) { .post .toc ul { columns: 1; } .post table:has(th:nth-child(3)) { min-width: 520px; } }
+.post .post-hero { height: auto; }

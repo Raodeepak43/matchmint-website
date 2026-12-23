@@ -61,9 +61,9 @@ function header() {
 }
 
 const POSTS = [
-  { cat: "Dating", date: "December 2026", href: "first-date-ideas.html", title: "First-date ideas that aren't just coffee", excerpt: "Low-pressure plans that make it easy to talk, from street-food walks to bookshop dates.", img: "assets/photos/story-date.jpg" },
-  { cat: "Friendship", date: "December 2026", href: "make-friends-new-city.html", title: "How to make friends in a new city", excerpt: "Moving somewhere new? A practical guide to finding your people, one plan at a time.", img: "assets/photos/story-bff.jpg" },
-  { cat: "Safety", date: "December 2026", href: "meeting-safely-checklist.html", title: "Meeting someone from the app: a checklist", excerpt: "Verify, share your plans, meet in public. The simple habits that keep first meetings safe.", img: "assets/photos/story-friends.jpg" },
+  {"cat": "Dating", "date": "23 December 2026", "href": "truth-or-dare-questions-over-text.html", "title": "Truth or dare questions for couples over text", "excerpt": "Over 100 clean questions and dares for new matches, couples and long distance, plus a picker.", "img": "assets/blog/truth-or-dare.webp"},
+  {"cat": "Dating", "date": "23 December 2026", "href": "first-message-on-dating-app.html", "title": "What to write in your first message on a dating app", "excerpt": "40 lines to borrow, sorted by their profile, and what half a million messages say about “hi”.", "img": "assets/blog/first-message.webp"},
+  {"cat": "Safety", "date": "23 December 2026", "href": "dating-app-scams-india.html", "title": "Dating app scams in India: how to spot one, and what to do", "excerpt": "Five warning signs, a free message checker, and what to do in the first hour if you sent money.", "img": "assets/blog/dating-app-scams.webp"},
 ];
 
 function blog() {

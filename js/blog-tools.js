@@ -1,0 +1,50 @@
+// Small tools inside blog posts. Everything runs in the browser; nothing is sent or saved.
+document.querySelectorAll("[data-tod]").forEach((box) => {
+  const out = box.querySelector("[data-out]");
+  let set = "new";
+  let last = "";
+  box.querySelectorAll("[data-set]").forEach((b) =>
+    b.addEventListener("click", () => {
+      set = b.dataset.set;
+      box.querySelectorAll("[data-set]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    }),
+  );
+  box.querySelectorAll("[data-kind]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const all = [...document.querySelectorAll(`[data-list="${set}-${b.dataset.kind}"] li`)].map((x) => x.textContent);
+      const pool = all.filter((x) => x !== last);
+      last = pool[Math.floor(Math.random() * pool.length)];
+      out.textContent = last;
+    }),
+  );
+});
+
+document.querySelectorAll("[data-scam]").forEach((box) => {
+  const RULES = [
+    [/\b(otp|cvv|upi pin|atm pin|one[- ]time (password|code)|verification code)\b|ओटीपी/i, "It mentions a code or PIN.", "Never share an OTP, PIN or CVV. It opens your own account."],
+    [/\b(crypto|bitcoin|usdt|forex|trading|invest\w*|guaranteed returns?|double your|daily profit)\b/i, "It talks about investing or trading.", "Advice about money from a match is one of the most common scams."],
+    [/\b(send|lend|transfer|give|need|bhej\w*|de ?do)\b.{0,30}(money|cash|paise|paisa|rs\.? ?\d+|₹ ?\d+|\d+ ?(rs|rupees|rupaye|inr|k)\b)|\b(send|lend|transfer|bhej\w*) (me |mujhe )?\d{3,}\b|\b(paise|paisa|rupees|rupaye) (bhej|de ?do|transfer|chahiye)|[\w.-]{2,}@(ok\w{3,8}|ybl|ibl|axl|paytm|upi|apl)\b|\b(gift cards?|western union)\b|पैसे? (भेज|दे ?दो|चाहिए)|पैसा (भेज|दे ?दो|चाहिए)/i, "It asks for money.", "Don’t send money to someone you have not met, however small the amount."],
+    [/\b(customs|parcel|courier|clearance fee|processing fee)\b/i, "It mentions a parcel or a fee.", "A gift stuck at customs is a well-known trick. There is no parcel."],
+    [/\b(any ?desk|team ?viewer|quick ?support|screen ?shar\w*|\.apk)\b/i, "It asks you to install or share something.", "Don’t install apps or share your screen. It gives them control of your phone."],
+    [/https?:\/\/|\bwww\.|\b[\w-]+\.(com|in|net|org|xyz|top|link|site|online|shop|info|io|click|live)\b/i, "It has a link.", "Don’t open it unless you know the site and expected the link."],
+    [/\b(telegram|whats ?app|signal)\b/i, "It wants to move to another app.", "That can be innocent. Stay here until you have had a video call."],
+  ];
+  const out = box.querySelector("[data-out]");
+  box.querySelector("[data-check]").addEventListener("click", () => {
+    const text = box.querySelector("textarea").value.trim();
+    out.replaceChildren();
+    const add = (tag, t) => {
+      const e = document.createElement(tag);
+      e.textContent = t;
+      out.append(e);
+    };
+    if (!text) return add("p", "Paste a message first.");
+    const hits = RULES.filter(([re]) => re.test(text));
+    if (!hits.length) {
+      add("b", "We found no common scam words.");
+      return add("p", "That does not prove it is safe. If something feels wrong, trust that feeling and ask for a video call.");
+    }
+    add("b", hits.length > 1 ? `Careful: ${hits.length} warning signs.` : "Careful: 1 warning sign.");
+    hits.forEach(([, what, why]) => add("p", `${what} ${why}`));
+  });
+});
