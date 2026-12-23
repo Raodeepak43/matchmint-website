@@ -27,6 +27,26 @@
     {
       "source": "/favicon.ico",
       "destination": "/assets/favicon.png"
+    },
+    {
+      "source": "/features",
+      "destination": "/features.html"
+    },
+    {
+      "source": "/download",
+      "destination": "/download.html"
+    },
+    {
+      "source": "/safety",
+      "destination": "/safety.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/guidelines",
+      "destination": "/guidelines.html"
     }
   ],
   "headers": [
