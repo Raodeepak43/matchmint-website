@@ -15,6 +15,18 @@ const CONFIG = {
   },
 };
 
+// Refreshing starts the page from the top. Going back, and links to a part of a page, work as before.
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  scrollTo({ top: 0, behavior: "instant" });
+  addEventListener("load", () => {
+    scrollTo({ top: 0, behavior: "instant" });
+    // Only for this refresh: leaving and coming back keeps the place.
+    setTimeout(() => (history.scrollRestoration = "auto"), 300);
+  });
+}
+
 const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"/><path fill="#ffce00" d="m17 8.4-3.6 3.6L17 15.6l4.1-2.3c1.2-.7 1.2-2 0-2.6L17 8.4Z"/><path fill="#ff3a44" d="M13.4 12 3.6 22.2c.4.2.9.2 1.4-.1L17 15.6 13.4 12Z"/><path fill="#00f076" d="M5 1.9c-.5-.3-1-.3-1.4-.1L13.4 12 17 8.4 5 1.9Z"/></svg>`;
 
 const HINDI = document.documentElement.lang === "hi";
