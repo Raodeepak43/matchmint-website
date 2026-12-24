@@ -1,6 +1,6 @@
 # Blog plan
 
-How to add a post: write `tools/posts/<slug>.html` (first line JSON, then the article), draw pictures in `tools/images/`, run `node tools/images.mjs <name>` and `python3 tools/build-blog.py`. The builder makes the page, schema, contents list, blog card, home page card and sitemap entry.
+How to add a post: write `tools/posts/<slug>.html` (first line JSON, then the article), draw pictures in `tools/images/`, run `node tools/images.mjs <name>` and `python3 tools/build-blog.py`, then `node tools/check-post.mjs <slug> <temp folder>`. The builder makes the page, schema, contents list, blog card, home page card and sitemap entry.
 
 ## Rules for every post
 - Look at the current top Google results first. Write down one thing this post has that they lack (a tool, a table, Indian examples, a checked source). No such thing, no post.
@@ -8,15 +8,17 @@ How to add a post: write `tools/posts/<slug>.html` (first line JSON, then the ar
 - No invented numbers, stories, experts or reviews. Open every source and link to it.
 - Own pictures or ones already in `assets/`. No new downloads without asking.
 - What we say about the app must match the app.
+- Rewriting a short old post (in `OLD` in build-blog.py): keep the address and its first date, add `"updated"`, and take it out of `OLD`.
+- One post a day (asked for by the owner on 2026-12-24). Move the finished topic to Done. When fewer than 7 topics are left, add 10 new ones that do not overlap with a published post.
 - Search volumes below are not measured. Reorder this list once Search Console shows real searches.
 
 ## Done
 - 2026-12-23 truth or dare questions over text
 - 2026-12-23 dating app scams India
 - 2026-12-23 first message on a dating app
+- 2026-12-24 first date ideas (rewritten: 30 plans by budget, plan picker)
 
 ## Next (search phrase: what makes ours different)
-1. first date ideas (rewrite the short post): budget table in rupees, plan picker
 2. how to make friends in a new city in India (rewrite the short post): first 30 days plan
 3. first date safety checklist (rewrite the short post): tick list you can use on the phone
 4. questions to ask on a first date: picker by mood, what not to ask

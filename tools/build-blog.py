@@ -8,7 +8,6 @@ from pathlib import Path
 B = "https://mintmatch.in"
 ROOT = Path(__file__).resolve().parent.parent
 OLD = [  # written by hand before this builder
-    dict(slug="first-date-ideas", h1="First-date ideas that aren't just coffee", cat="Dating", date="2026-12-21", image="assets/photos/story-date.jpg", excerpt="Low-pressure plans that make it easy to talk, from street-food walks to bookshop dates."),
     dict(slug="make-friends-new-city", h1="How to make friends in a new city", cat="Friendship", date="2026-12-21", image="assets/photos/story-bff.jpg", excerpt="Moving somewhere new? A practical guide to finding your people, one plan at a time."),
     dict(slug="meeting-safely-checklist", h1="Meeting someone from the app: a checklist", cat="Safety", date="2026-12-21", image="assets/photos/story-friends.jpg", excerpt="Verify, share your plans, meet in public. The simple habits that keep first meetings safe."),
 ]
@@ -28,12 +27,12 @@ for f in (ROOT / "tools/posts").glob("*.html"):
     p.update(slug=f.stem, body=body, image=f"assets/blog/{p['img']}.webp")
     assert len(p["title"]) <= 60 and 110 <= len(p["desc"]) <= 160, (f.name, len(p["title"]), len(p["desc"]))
     posts.append(p)
-every = sorted(posts + OLD, key=lambda p: (p["date"], p["slug"]), reverse=True)
+every = sorted(posts + OLD, key=lambda p: (p.get("updated", p["date"]), p["slug"]), reverse=True)
 
 def card(p):
     return f'''          <article class="bb-post reveal">
             <a href="{p['slug']}.html" class="bb-post-media"><img src="{p['image']}" alt="" loading="lazy"><span class="bb-post-cat">{p['cat']}</span></a>
-            <time datetime="{p['date']}">{day(p['date'])}</time>
+            <time datetime="{p.get('updated', p['date'])}">{day(p.get('updated', p['date']))}</time>
             <h3><a href="{p['slug']}.html">{e(p['h1'])}</a></h3>
             <p>{e(p['excerpt'])}</p>
             <a class="bb-link" href="{p['slug']}.html">Read more</a>
@@ -52,7 +51,7 @@ for p in posts:
         assert (ROOT / f"assets/blog/{n}.webp").exists(), n
         return f'<figure><img src="assets/blog/{n}.webp" alt="{e(alt)}" width="1600" height="900" loading="lazy"><figcaption>{cap}</figcaption></figure>'
     body = re.sub(r"\{\{fig:(.*?)\}\}", fig, body)
-    body = body.replace("<table>", '<div class="table" tabindex="0" role="region" aria-label="Table"><table>').replace("</table>", "</table></div>")
+    body = re.sub(r"<table[^>]*>", lambda m: '<div class="table" tabindex="0" role="region" aria-label="Table">' + m.group(0), body).replace("</table>", "</table></div>")
     for link in re.findall(r'href="([a-z0-9-]+\.html)', body):
         assert (ROOT / link).exists() or any(link == q["slug"] + ".html" for q in posts), f"dead link {link} in {p['slug']}"
     words = len(plain(body).split())
@@ -111,13 +110,13 @@ for p in posts:
 cards = '      <div class="wrap"><div class="bb-posts">\n' + "".join(map(card, every)) + "      </div></div>\n"
 (ROOT / "blog.html").write_text(re.sub(r'      <div class="wrap"><div class="bb-posts">\n.*?      </div></div>\n', lambda m: cards, base, flags=re.S))
 js = ROOT / "js/site.js"
-latest = "const POSTS = [\n" + "".join("  " + json.dumps(dict(cat=p["cat"], date=day(p["date"]), href=p["slug"] + ".html", title=p["h1"], excerpt=p["excerpt"], img=p["image"]), ensure_ascii=False) + ",\n" for p in every[:3]) + "];\n"
+latest = "const POSTS = [\n" + "".join("  " + json.dumps(dict(cat=p["cat"], date=day(p.get("updated", p["date"])), href=p["slug"] + ".html", title=p["h1"], excerpt=p["excerpt"], img=p["image"]), ensure_ascii=False) + ",\n" for p in every[:3]) + "];\n"
 js.write_text(re.sub(r"const POSTS = \[\n.*?\n\];\n", lambda m: latest, js.read_text(), count=1, flags=re.S))
 sm = ROOT / "sitemap.xml"
 s = sm.read_text()
 for p in posts:
     s = re.sub(rf"  <url><loc>{B}/{p['slug']}\.html</loc>.*?</url>\n", "", s)
     s = s.replace("</urlset>", f"  <url><loc>{B}/{p['slug']}.html</loc><lastmod>{p.get('updated', p['date'])}</lastmod><image:image><image:loc>{B}/{p['image']}</image:loc></image:image></url>\n</urlset>")
-newest = every[0]["date"]
+newest = every[0].get("updated", every[0]["date"])
 s = re.sub(rf"(<loc>{B}/blog\.html</loc><lastmod>)[^<]*", rf"\g<1>{newest}", s)
 sm.write_text(s)

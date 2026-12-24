@@ -48,3 +48,22 @@ document.querySelectorAll("[data-scam]").forEach((box) => {
     hits.forEach(([, what, why]) => add("p", `${what} ${why}`));
   });
 });
+
+// First date picker: the plans are the table rows on the page.
+document.querySelectorAll("[data-plan]").forEach((box) => {
+  const out = box.querySelector("[data-out]");
+  const pick = { b: "0", w: "any" };
+  let last = null;
+  for (const k of ["b", "w"])
+    box.querySelectorAll(`[data-${k}]`).forEach((btn) =>
+      btn.addEventListener("click", () => {
+        pick[k] = btn.dataset[k];
+        box.querySelectorAll(`[data-${k}]`).forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+      }),
+    );
+  box.querySelector("[data-go]").addEventListener("click", () => {
+    const rows = [...document.querySelectorAll(`[data-ideas="${pick.b}"] tbody tr`)].filter((r) => r !== last && (pick.w === "any" || r.dataset.in === "1"));
+    last = rows[Math.floor(Math.random() * rows.length)];
+    out.textContent = `${last.querySelector("b").textContent}. ${last.cells[1].textContent}`;
+  });
+});

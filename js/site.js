@@ -73,9 +73,9 @@ function header() {
 }
 
 const POSTS = [
+  {"cat": "Dating", "date": "24 December 2026", "href": "first-date-ideas.html", "title": "First date ideas in India: 30 plans, from ₹0 to ₹1,500", "excerpt": "30 plans sorted by budget and weather, a plan picker, and the exact message to send.", "img": "assets/blog/first-date-ideas.webp"},
   {"cat": "Dating", "date": "23 December 2026", "href": "truth-or-dare-questions-over-text.html", "title": "Truth or dare questions for couples over text", "excerpt": "Over 100 clean questions and dares for new matches, couples and long distance, plus a picker.", "img": "assets/blog/truth-or-dare.webp"},
   {"cat": "Dating", "date": "23 December 2026", "href": "first-message-on-dating-app.html", "title": "What to write in your first message on a dating app", "excerpt": "40 lines to borrow, sorted by their profile, and what half a million messages say about “hi”.", "img": "assets/blog/first-message.webp"},
-  {"cat": "Safety", "date": "23 December 2026", "href": "dating-app-scams-india.html", "title": "Dating app scams in India: how to spot one, and what to do", "excerpt": "Five warning signs, a free message checker, and what to do in the first hour if you sent money.", "img": "assets/blog/dating-app-scams.webp"},
 ];
 
 function blog() {
