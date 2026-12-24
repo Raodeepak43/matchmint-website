@@ -10,6 +10,7 @@ How to add a post: write `tools/posts/<slug>.html` (first line JSON, then the ar
 - What we say about the app must match the app.
 - Rewriting a short old post (in `OLD` in build-blog.py): keep the address and its first date, add `"updated"`, and take it out of `OLD`.
 - One post a day (asked for by the owner on 2026-12-24). Move the finished topic to Done. When fewer than 7 topics are left, add 10 new ones that do not overlap with a published post.
+- The header needs `tags` (4 or 5 phrases). The builder also writes feed.xml, llms.txt (facts at the top come from `tools/llms-head.md`: keep them true) and the list in the blog page's schema. After the page is live, run `node tools/indexnow.mjs <slug>`. That step is part of publishing (owner asked for full SEO, AEO and GEO on 2026-12-24). Commit feed.xml, llms.txt and every page the builder changed together with the post. Link to the new post from one older post that fits.
 - Search volumes below are not measured. Reorder this list once Search Console shows real searches.
 
 ## Done
@@ -17,11 +18,11 @@ How to add a post: write `tools/posts/<slug>.html` (first line JSON, then the ar
 - 2026-12-23 dating app scams India
 - 2026-12-23 first message on a dating app
 - 2026-12-24 first date ideas (rewritten: 30 plans by budget, plan picker)
+- 2026-12-24 questions to ask on a first date (60 with follow-ups, picker, Hinglish)
 
 ## Next (search phrase: what makes ours different)
 2. how to make friends in a new city in India (rewrite the short post): first 30 days plan
 3. first date safety checklist (rewrite the short post): tick list you can use on the phone
-4. questions to ask on a first date: picker by mood, what not to ask
 5. dating app bio examples for men and women: before and after rewrites
 6. would you rather questions for couples: game on the page
 7. how to know if a dating profile is fake: photo check step by step

@@ -67,3 +67,25 @@ document.querySelectorAll("[data-plan]").forEach((box) => {
     out.textContent = `${last.querySelector("b").textContent}. ${last.cells[1].textContent}`;
   });
 });
+
+// First date questions: the questions are the table rows on the page.
+document.querySelectorAll("[data-ask]").forEach((box) => {
+  const out = box.querySelector("[data-out]");
+  let mood = "easy";
+  let last = null;
+  box.querySelectorAll("[data-mood]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      mood = btn.dataset.mood;
+      box.querySelectorAll("[data-mood]").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+    }),
+  );
+  box.querySelector("[data-go]").addEventListener("click", () => {
+    const rows = [...document.querySelectorAll(`[data-ask-list="${mood}"] tbody tr`)].filter((r) => r !== last);
+    last = rows[Math.floor(Math.random() * rows.length)];
+    const q = document.createElement("b");
+    q.textContent = last.cells[0].textContent;
+    const f = document.createElement("p");
+    f.textContent = `Then: ${last.cells[1].textContent}`;
+    out.replaceChildren(q, f);
+  });
+});

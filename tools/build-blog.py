@@ -3,6 +3,7 @@
 and refreshes blog.html, the home page cards (js/site.js) and sitemap.xml.
 Run from the website folder: python3 tools/build-blog.py"""
 import html, json, re
+from datetime import datetime
 from pathlib import Path
 
 B = "https://mintmatch.in"
@@ -59,10 +60,10 @@ for p in posts:
     ld = {"@context": "https://schema.org", "@graph": [ORG, SITE,
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": p["title"], "description": p["desc"], "isPartOf": {"@id": B + "/#site"}, "inLanguage": "en"},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate([("Home", B + "/"), ("Blog", B + "/blog.html"), (p["h1"], url)])]},
-        {"@type": "BlogPosting", "headline": p["h1"], "description": p["desc"], "image": [f"{B}/{p['image']}"], "datePublished": p["date"], "dateModified": updated, "wordCount": words, "articleSection": p["cat"], "author": {"@type": "Organization", "name": "MatchMint", "url": B + "/"}, "publisher": {"@id": B + "/#org"}, "mainEntityOfPage": {"@id": url + "#page"}, "inLanguage": "en"}]}
+        {"@type": "BlogPosting", "headline": p["h1"], "description": p["desc"], "image": [f"{B}/{p['image']}"], "datePublished": p["date"], "dateModified": updated, "wordCount": words, "articleSection": p["cat"], "keywords": p["tags"], "isPartOf": {"@id": B + "/blog.html#page"}, "isAccessibleForFree": True, "author": {"@type": "Organization", "name": "MatchMint", "url": B + "/"}, "publisher": {"@id": B + "/#org"}, "mainEntityOfPage": {"@id": url + "#page"}, "inLanguage": "en"}]}
     # Same category first, then the newest others.
     more = sorted((q for q in every if q["slug"] != p["slug"]), key=lambda q: q["cat"] != p["cat"])[:3]
-    og = "".join(f'  <meta {k} content="{e(v)}">\n' for k, v in [('property="og:type"', "article"), ('property="og:site_name"', "MatchMint"), ('property="og:title"', p["title"]), ('property="og:description"', p["desc"]), ('property="og:url"', url), ('property="og:image"', f"{B}/assets/blog/{p['img']}-share.jpg"), ('property="og:image:width"', "1200"), ('property="og:image:height"', "675"), ('property="article:published_time"', p["date"]), ('property="article:modified_time"', updated), ('name="twitter:card"', "summary_large_image"), ('name="twitter:title"', p["title"]), ('name="twitter:description"', p["desc"]), ('name="twitter:image"', f"{B}/assets/blog/{p['img']}-share.jpg")])
+    og = "".join(f'  <meta {k} content="{e(v)}">\n' for k, v in [('property="og:type"', "article"), ('property="og:site_name"', "MatchMint"), ('property="og:locale"', "en_IN"), ('property="og:title"', p["title"]), ('property="og:description"', p["desc"]), ('property="og:url"', url), ('property="og:image"', f"{B}/assets/blog/{p['img']}-share.jpg"), ('property="og:image:width"', "1200"), ('property="og:image:height"', "675"), ('property="og:image:alt"', p["imgalt"]), ('property="article:section"', p["cat"]), *[('property="article:tag"', t) for t in p["tags"]], ('property="article:published_time"', p["date"]), ('property="article:modified_time"', updated), ('name="twitter:card"', "summary_large_image"), ('name="twitter:site"', "@MatchMint_"), ('name="twitter:title"', p["title"]), ('name="twitter:description"', p["desc"]), ('name="twitter:image"', f"{B}/assets/blog/{p['img']}-share.jpg")])
     tool = '\n  <script src="js/blog-tools.js" defer></script>' if 'class="tool"' in body else ""
     ldjson = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     out = f'''<!doctype html>
@@ -75,7 +76,8 @@ for p in posts:
   <link rel="canonical" href="{url}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#ff3355">
-{og}{FONT}
+{og}  <link rel="alternate" type="application/rss+xml" title="MatchMint blog" href="/feed.xml">
+{FONT}
   <script type="application/ld+json">{ldjson}</script>
 </head>
 <body>
@@ -108,6 +110,12 @@ for p in posts:
     print(f"{p['slug']}: {words} words, {len(toc)} sections")
 
 cards = '      <div class="wrap"><div class="bb-posts">\n' + "".join(map(card, every)) + "      </div></div>\n"
+# The blog page tells search engines which posts it lists.
+page = next(g for g in graph if g["@type"] == "CollectionPage")
+page["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{B}/{p['slug']}.html", "name": p["h1"]} for i, p in enumerate(every)]}
+base = re.sub(r'(ld\+json">).*?(</script>)', lambda m: m.group(1) + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + m.group(2), base, count=1, flags=re.S)
+if "feed.xml" not in base:
+    base = base.replace('  <link rel="apple-touch-icon"', '  <link rel="alternate" type="application/rss+xml" title="MatchMint blog" href="/feed.xml">\n  <link rel="apple-touch-icon"', 1)
 (ROOT / "blog.html").write_text(re.sub(r'      <div class="wrap"><div class="bb-posts">\n.*?      </div></div>\n', lambda m: cards, base, flags=re.S))
 js = ROOT / "js/site.js"
 latest = "const POSTS = [\n" + "".join("  " + json.dumps(dict(cat=p["cat"], date=day(p.get("updated", p["date"])), href=p["slug"] + ".html", title=p["h1"], excerpt=p["excerpt"], img=p["image"]), ensure_ascii=False) + ",\n" for p in every[:3]) + "];\n"
@@ -120,3 +128,16 @@ for p in posts:
 newest = every[0].get("updated", every[0]["date"])
 s = re.sub(rf"(<loc>{B}/blog\.html</loc><lastmod>)[^<]*", rf"\g<1>{newest}", s)
 sm.write_text(s)
+
+# RSS, for readers and search engines.
+stamp = lambda d: datetime.strptime(d + " 09:00 +0530", "%Y-%m-%d %H:%M %z").strftime("%a, %d %b %Y %H:%M:%S %z")
+items = "".join(f"  <item><title>{e(p['h1'])}</title><link>{B}/{p['slug']}.html</link><guid>{B}/{p['slug']}.html</guid><pubDate>{stamp(p['date'])}</pubDate><category>{e(p['cat'])}</category><description>{e(p['excerpt'])}</description></item>\n" for p in every)
+(ROOT / "feed.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+  <title>MatchMint blog</title><link>{B}/blog.html</link><description>Dating, friendship and safety guides for India.</description><language>en-in</language>
+  <atom:link href="{B}/feed.xml" rel="self" type="application/rss+xml"/>
+{items}</channel></rss>
+''')
+
+# llms.txt: the top part is written by hand in tools/llms-head.md, the list of guides comes from the posts.
+(ROOT / "llms.txt").write_text((ROOT / "tools/llms-head.md").read_text().rstrip() + "\n\n## Guides\n" + "".join(f"- [{p['h1']}]({B}/{p['slug']}.html): {p['excerpt']}\n" for p in every))
