@@ -89,3 +89,30 @@ document.querySelectorAll("[data-ask]").forEach((box) => {
     out.replaceChildren(q, f);
   });
 });
+
+// Friendship hours: divides the hours from the Kansas study by the time you spend together.
+document.querySelectorAll("[data-hours]").forEach((box) => {
+  const out = box.querySelector("[data-out]");
+  const pick = { t: 1, h: 2 };
+  const time = (hours) => {
+    const weeks = Math.ceil(hours / (pick.t * pick.h));
+    const months = Math.round(weeks / 4.35);
+    return weeks < 9 ? `${weeks} weeks` : months < 24 ? `${months} months` : `${Math.round(months / 6) / 2} years`;
+  };
+  const show = () => {
+    const head = document.createElement("b");
+    head.textContent = `Casual friends in about ${time(50)}.`;
+    const more = document.createElement("p");
+    more.textContent = `That is 50 hours together. At the slower adult estimate of 94 hours, it is about ${time(94)}. Close friends, at 200 hours: about ${time(200)}.`;
+    out.replaceChildren(head, more);
+  };
+  for (const k of ["t", "h"])
+    box.querySelectorAll(`[data-${k}]`).forEach((btn) =>
+      btn.addEventListener("click", () => {
+        pick[k] = Number(btn.dataset[k]);
+        box.querySelectorAll(`[data-${k}]`).forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+        show();
+      }),
+    );
+  show();
+});

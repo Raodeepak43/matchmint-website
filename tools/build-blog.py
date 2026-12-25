@@ -9,7 +9,6 @@ from pathlib import Path
 B = "https://mintmatch.in"
 ROOT = Path(__file__).resolve().parent.parent
 OLD = [  # written by hand before this builder
-    dict(slug="make-friends-new-city", h1="How to make friends in a new city", cat="Friendship", date="2026-12-21", image="assets/photos/story-bff.jpg", excerpt="Moving somewhere new? A practical guide to finding your people, one plan at a time."),
     dict(slug="meeting-safely-checklist", h1="Meeting someone from the app: a checklist", cat="Safety", date="2026-12-21", image="assets/photos/story-friends.jpg", excerpt="Verify, share your plans, meet in public. The simple habits that keep first meetings safe."),
 ]
 MONTHS = "January February March April May June July August September October November December".split()

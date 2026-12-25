@@ -73,9 +73,9 @@ function header() {
 }
 
 const POSTS = [
+  {"cat": "Friendship", "date": "25 December 2026", "href": "make-friends-new-city.html", "title": "How to make friends in a new city in India: a 30-day plan", "excerpt": "A week-by-week plan, a calculator for friendship hours, and messages you can copy.", "img": "assets/blog/new-city-friends.webp"},
   {"cat": "Dating", "date": "24 December 2026", "href": "questions-to-ask-on-a-first-date.html", "title": "60 questions to ask on a first date, each with a follow-up", "excerpt": "Sorted by mood, each with a follow-up, plus Hinglish questions and what to leave for later.", "img": "assets/blog/first-date-questions.webp"},
   {"cat": "Dating", "date": "24 December 2026", "href": "first-date-ideas.html", "title": "First date ideas in India: 30 plans, from ₹0 to ₹1,500", "excerpt": "30 plans sorted by budget and weather, a plan picker, and the exact message to send.", "img": "assets/blog/first-date-ideas.webp"},
-  {"cat": "Dating", "date": "23 December 2026", "href": "truth-or-dare-questions-over-text.html", "title": "Truth or dare questions for couples over text", "excerpt": "Over 100 clean questions and dares for new matches, couples and long distance, plus a picker.", "img": "assets/blog/truth-or-dare.webp"},
 ];
 
 function blog() {

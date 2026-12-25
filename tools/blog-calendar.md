@@ -19,9 +19,9 @@ How to add a post: write `tools/posts/<slug>.html` (first line JSON, then the ar
 - 2026-12-23 first message on a dating app
 - 2026-12-24 first date ideas (rewritten: 30 plans by budget, plan picker)
 - 2026-12-24 questions to ask on a first date (60 with follow-ups, picker, Hinglish)
+- 2026-12-25 how to make friends in a new city in India (rewritten: 30-day plan, friendship hours calculator, English and Hinglish messages)
 
 ## Next (search phrase: what makes ours different)
-2. how to make friends in a new city in India (rewrite the short post): first 30 days plan
 3. first date safety checklist (rewrite the short post): tick list you can use on the phone
 5. dating app bio examples for men and women: before and after rewrites
 6. would you rather questions for couples: game on the page
