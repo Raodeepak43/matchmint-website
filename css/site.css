@@ -823,6 +823,11 @@ p, li, blockquote { text-wrap: pretty; }
 .post .tool div.tool-out { margin: 16px 0 0; font-size: 17px; font-weight: 500; line-height: 1.5; }
 .post .tool-out b { font-size: 20px; }
 .post .tool-out p { margin: 8px 0 0; color: #fff; }
+.tool fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+.tool legend { margin-bottom: 6px; padding: 0; font-size: 20px; font-weight: 800; }
+.tool label:has(input) { display: flex; gap: 14px; align-items: flex-start; margin: 0; padding: 12px 0; border-top: 1px solid #3a363d; font-weight: 500; line-height: 1.4; cursor: pointer; }
+.tool label input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #ff3355; }
+.tool input:focus-visible { outline: 3px solid #ff7d92; outline-offset: 2px; }
 .post .next { margin-top: 56px; padding-top: 28px; border-top: 1px solid #ddd5d8; }
 @media (max-width: 640px) { .post .toc ul { columns: 1; } .post table:has(th:nth-child(3)) { min-width: 520px; } }
 .post .post-hero { height: auto; }

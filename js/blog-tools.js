@@ -116,3 +116,20 @@ document.querySelectorAll("[data-hours]").forEach((box) => {
     );
   show();
 });
+
+// Safety checklist: says what is still open. Ticks are not stored anywhere.
+document.querySelectorAll("[data-safe]").forEach((box) => {
+  const out = box.querySelector("[data-out]");
+  const all = [...box.querySelectorAll("input")];
+  // Some browsers bring old ticks back on reload. A new date starts with an empty list.
+  all.forEach((i) => (i.checked = false));
+  box.addEventListener("change", () => {
+    const done = all.filter((i) => i.checked).length;
+    const must = all.filter((i) => i.dataset.must && !i.checked);
+    const extra = all.length - done - must.length;
+    const head = document.createElement("b");
+    head.textContent = must.length ? `Not yet: ${must.length} important ${must.length > 1 ? "things" : "thing"} left.` : extra ? "The important things are done." : "All done. Have a good time.";
+    const lines = must.length ? must.map((i) => i.dataset.must) : [extra ? `${extra} small ${extra > 1 ? "things" : "thing"} left. Do what you can before you leave.` : "Message your friend when you are home."];
+    out.replaceChildren(head, ...lines.map((t) => Object.assign(document.createElement("p"), { textContent: t })));
+  });
+});

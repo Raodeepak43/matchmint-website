@@ -20,9 +20,9 @@ How to add a post: write `tools/posts/<slug>.html` (first line JSON, then the ar
 - 2026-12-24 first date ideas (rewritten: 30 plans by budget, plan picker)
 - 2026-12-24 questions to ask on a first date (60 with follow-ups, picker, Hinglish)
 - 2026-12-25 how to make friends in a new city in India (rewritten: 30-day plan, friendship hours calculator, English and Hinglish messages)
+- 2026-12-26 first date safety checklist (rewritten: tick list, messages for a friend, café bill trap, 112 shortcuts)
 
 ## Next (search phrase: what makes ours different)
-3. first date safety checklist (rewrite the short post): tick list you can use on the phone
 5. dating app bio examples for men and women: before and after rewrites
 6. would you rather questions for couples: game on the page
 7. how to know if a dating profile is fake: photo check step by step

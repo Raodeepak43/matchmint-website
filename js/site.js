@@ -73,9 +73,9 @@ function header() {
 }
 
 const POSTS = [
+  {"cat": "Safety", "date": "26 December 2026", "href": "meeting-safely-checklist.html", "title": "First date safety checklist: what to do before, during and after", "excerpt": "A tick list for your phone, messages for your friend, the café bill trap, and how to call 112 fast.", "img": "assets/blog/safety-checklist.webp"},
   {"cat": "Friendship", "date": "25 December 2026", "href": "make-friends-new-city.html", "title": "How to make friends in a new city in India: a 30-day plan", "excerpt": "A week-by-week plan, a calculator for friendship hours, and messages you can copy.", "img": "assets/blog/new-city-friends.webp"},
   {"cat": "Dating", "date": "24 December 2026", "href": "questions-to-ask-on-a-first-date.html", "title": "60 questions to ask on a first date, each with a follow-up", "excerpt": "Sorted by mood, each with a follow-up, plus Hinglish questions and what to leave for later.", "img": "assets/blog/first-date-questions.webp"},
-  {"cat": "Dating", "date": "24 December 2026", "href": "first-date-ideas.html", "title": "First date ideas in India: 30 plans, from ₹0 to ₹1,500", "excerpt": "30 plans sorted by budget and weather, a plan picker, and the exact message to send.", "img": "assets/blog/first-date-ideas.webp"},
 ];
 
 function blog() {
